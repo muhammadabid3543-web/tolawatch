@@ -1,23 +1,12 @@
 {
-  "site_name": "TolaWatch",
-  "site_url": "https://tolawatch.pages.dev",
-  "tola_24k": 387300,
-  "date_label": "21 Dec 2026",
-  "date_iso": "2026-12-21",
-  "prev_tola_24k": 387336,
-  "prev_label": "19 Dec",
-  "premium_pct": 2.062,
-  "source": "international gold price and USD/PKR rate, adjusted to the local market",
-  "source_ur": "عالمی سونے کی قیمت اور ڈالر/روپے کے ریٹ سے مقامی مارکیٹ کے مطابق ایڈجسٹ شدہ تخمینہ",
-  "rate_label": "Estimated rate",
-  "source_links": [
-    [
-      "xaus.com",
-      "https://xaus.com"
-    ],
-    [
-      "ExchangeRate-API",
-      "https://www.exchangerate-api.com"
-    ]
-  ]
+ "site_name": "Marketnest",
+ "site_url": "https://marketnest.pages.dev",
+ "tola_24k": 387336,
+ "date_label": "19 Dec 2026",
+ "date_iso": "2026-12-19",
+ "prev_tola_24k": 390236,
+ "prev_label": "17 Dec",
+ "premium_pct": null,
+ "source": "Sarafa Association benchmark as reported on 19 Dec 2026",
+ "source_ur": "19 دسمبر 2026 کو رپورٹ ہونے والا سرافہ ایسوسی ایشن کا بینچ مارک"
 }
