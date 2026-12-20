@@ -1,0 +1,47 @@
+TOLAWATCH - GOLD RATE SITE (Pakistan + 8 city pages), WITH DAILY AUTO-UPDATE
+
+WHAT IS IN THIS ZIP
+  site/                  the finished website
+  rates.json             today's rate and settings
+  build.py               regenerates every page from rates.json
+  update_rates.py        fetches the new rate every day (no packages, no API keys)
+  daily-workflow.yml     the GitHub schedule that runs the two scripts every morning
+
+HOW THE AUTOMATIC RATE WORKS
+  International gold price (xaus.com) x USD/PKR rate (ExchangeRate-API) -> price per tola,
+  plus a "premium_pct" so it matches the Pakistani market. The site says "Estimated rate".
+  It will not match the Sarafa announcement to the rupee. Re-calibrate now and then (see step 6).
+  Safety: if the rate jumps more than 6% in a day the update is refused and the site keeps
+  yesterday's rate (GitHub also emails you that the run failed).
+
+ONE-TIME SETUP (about 20 minutes, free)
+  1. Create a free account at github.com, then New repository (name it e.g. tolawatch, Public).
+  2. Upload everything from this zip: build.py, update_rates.py, rates.json, README.txt and the
+     "site" folder (Add file > Upload files; you can drag the files in).
+  3. In the repository: Add file > Create new file. Name it   .github/workflows/daily.yml
+     (typing the slashes creates the folders). Paste the contents of daily-workflow.yml. Commit.
+  4. Settings > Actions > General > Workflow permissions > "Read and write permissions" > Save.
+  5. Actions tab > "Update gold rates" > Run workflow. Wait for the green tick. The first run
+     calibrates the premium to the rate in rates.json.
+  6. To re-calibrate any time: Run workflow again and type today's local 24K tola rate in the box.
+  7. Put the site online with automatic redeploys:
+       Cloudflare Pages: Workers & Pages > Create > Pages > Connect to Git > choose the repo.
+       Build command: leave empty.  Build output directory: site
+       (Netlify works the same way: Add new site > Import from Git, publish directory "site".)
+  8. Open rates.json in GitHub, change "site_url" to your real address, commit. The next run
+     rebuilds all pages with the correct links. Then submit /sitemap.xml in Google Search Console.
+
+AFTER THAT
+  Every day at 09:30 Pakistan time GitHub updates the rate, rebuilds the pages and saves them;
+  Cloudflare/Netlify then publishes them by itself. You do nothing.
+  If it ever stops (GitHub can pause schedules on very quiet repositories), press "Run workflow".
+
+NOTES
+  - GitHub may start the scheduled run a few minutes late at busy times.
+  - xaus.com asks for a link back and ExchangeRate-API requires attribution: the footer already has both.
+    Check their terms yourself before you run ads on the site.
+  - Every city page shows the same national rate. Add local content over time so the pages are not near-identical.
+  - Google AdSense usually does not approve free sub-domains; an own domain (.com / .pk) is needed for ads.
+  - The grey "Advertisement" boxes are placeholders.
+
+BILINGUAL: build.py now writes English pages in site/ and Urdu (RTL) pages in site/ur/. Use the same setup steps.
