@@ -256,7 +256,7 @@ def head(title, desc, key, jsonld=None):
     return f"""<!doctype html>
 <html lang="{LANG}"{d}>
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="google-site-verification" content="us3ZVh2wpsgg7wSjWsv6lqMSGFXQXHYgoQlYcRmcPEk" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
