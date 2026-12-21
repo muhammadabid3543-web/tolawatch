@@ -1,14 +1,21 @@
 {
   "site_name": "Marketnest",
   "site_url": "https://marketnestpk.pages.dev",
-  "tola_24k": 387400,
+  "tola_24k": 387300,
   "date_label": "21 Dec 2026",
   "date_iso": "2026-12-21",
   "prev_tola_24k": 387336,
   "prev_label": "19 Dec",
-  "premium_pct": 1.801,
+  "premium_pct": 1.66,
   "source": "international gold price and USD/PKR rate, adjusted to the local market",
   "source_ur": "عالمی سونے کی قیمت اور ڈالر/روپے کے ریٹ سے مقامی مارکیٹ کے مطابق ایڈجسٹ شدہ تخمینہ",
+  "petrol": {
+    "petrol": 301.0,
+    "diesel": 314.0,
+    "effective_label": "19 Dec 2026 (held through 21 Dec 2026)",
+    "source": "OGRA notified prices as reported 21 Dec 2026",
+    "source_ur": "اوگرا کی سرکاری قیمتیں، 21 دسمبر 2026 کی رپورٹ کے مطابق"
+  },
   "rate_label": "Estimated rate",
   "source_links": [
     [
@@ -19,5 +26,22 @@
       "ExchangeRate-API",
       "https://www.exchangerate-api.com"
     ]
-  ]
+  ],
+  "spot_usd_oz": 3671.89,
+  "silver_usd_oz": 43.258,
+  "fx": {
+    "PKR": 276.700268,
+    "GBP": 0.782327,
+    "EUR": 0.936057,
+    "INR": 92.585127,
+    "AED": 3.6725,
+    "SAR": 3.75,
+    "CAD": 1.441632,
+    "AUD": 1.546979,
+    "BDT": 125.012696,
+    "CNY": 6.708389,
+    "QAR": 3.64,
+    "KWD": 0.312004,
+    "USD": 1.0
+  }
 }

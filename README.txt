@@ -45,3 +45,13 @@ NOTES
   - The grey "Advertisement" boxes are placeholders.
 
 BILINGUAL: build.py now writes English pages in site/ and Urdu (RTL) pages in site/ur/. Use the same setup steps.
+
+V2 EXPANSION (21 Dec 2026)
+- 26 Pakistan cities (unique local note per city, English + Urdu).
+- Gold pages for USA, UK, India, UAE, Saudi Arabia, Canada, Australia, Bangladesh (local currency).
+- Silver rate in Pakistan (silver spot from the same xaus.com feed).
+- Petrol/diesel page: prices are MANUAL in rates.json under "petrol" (no free API);
+  update petrol/diesel/effective_label there when OGRA revises, then rebuild.
+- Currency pages: index + USD, GBP, EUR, AED, SAR, INR, CAD, AUD, CNY, QAR, KWD, BDT to PKR.
+- update_rates.py now also stores spot_usd_oz, silver_usd_oz and fx{} in rates.json.
+- Total: 100 pages (50 English + 50 Urdu).

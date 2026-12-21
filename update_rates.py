@@ -30,22 +30,32 @@ def get_json(url):
         return json.load(r)
 
 
+FX_CODES = ["PKR", "GBP", "EUR", "INR", "AED", "SAR", "CAD", "AUD", "BDT", "CNY", "QAR", "KWD"]
+
+
 def fetch_raw_tola():
     gold = get_json(GOLD_URL)
     oz = gold.get("spot_usd_oz")
     if oz is None:
         oz = gold["xau"]["price"]          # defaults to USD per troy ounce
     oz = float(oz)
+    silver = gold.get("silver_usd_oz")     # same xaus.com payload carries silver spot
+    silver = float(silver) if silver else None
+    if silver is not None and not (1 < silver < 500):
+        silver = None
     fx = get_json(FX_URL)
-    pkr = float(fx["rates"]["PKR"])
+    rates = fx["rates"]
+    pkr = float(rates["PKR"])
     if not (500 < oz < 20000) or not (50 < pkr < 1000):
         raise ValueError(f"implausible inputs: gold {oz} USD/oz, USD/PKR {pkr}")
-    return oz / OZ_G * TOLA_G * pkr, oz, pkr
+    fx_subset = {c: float(rates[c]) for c in FX_CODES if c in rates}
+    fx_subset["USD"] = 1.0
+    return oz / OZ_G * TOLA_G * pkr, oz, pkr, silver, fx_subset
 
 
 def main(argv):
     cfg = json.load(open(PATH, encoding="utf-8"))
-    raw, oz, pkr = fetch_raw_tola()
+    raw, oz, pkr, silver, fx_subset = fetch_raw_tola()
 
     calibrate_to = None
     if "--calibrate-to" in argv:
@@ -81,6 +91,11 @@ def main(argv):
     cfg["source"] = "international gold price and USD/PKR rate, adjusted to the local market"
     cfg["source_ur"] = "عالمی سونے کی قیمت اور ڈالر/روپے کے ریٹ سے مقامی مارکیٹ کے مطابق ایڈجسٹ شدہ تخمینہ"
     cfg["source_links"] = [["xaus.com", "https://xaus.com"], ["ExchangeRate-API", "https://www.exchangerate-api.com"]]
+    cfg["spot_usd_oz"] = round(oz, 2)
+    if silver:
+        cfg["silver_usd_oz"] = round(silver, 3)
+    cfg["fx"] = fx_subset
+    # petrol/diesel in cfg["petrol"] are manually maintained (no free API); left untouched here
 
     with open(PATH, "w", encoding="utf-8") as f:
         json.dump(cfg, f, indent=2, ensure_ascii=False)

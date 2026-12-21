@@ -18,21 +18,85 @@ URL = CFG["site_url"].rstrip("/")
 e = html.escape
 
 CITIES = [
-    # slug, English, Urdu, note (English), note (Urdu). Leave a note "" if unsure.
+    # slug, English, Urdu, note (English), note (Urdu)
     ("karachi", "Karachi", "کراچی",
-     "The daily benchmark that other cities follow is usually quoted from the Karachi Sarafa Association, so Karachi's rate is the one most shops refer to.",
-     "دوسرے شہروں میں چلنے والا روزانہ کا بینچ مارک عموماً کراچی کی سرافہ ایسوسی ایشن سے جاری ہوتا ہے، اس لیے زیادہ تر دکانیں کراچی کے ریٹ کو ہی حوالہ بناتی ہیں۔"),
+     "The daily benchmark that other cities follow is usually quoted from the Karachi Sarafa Association, so Karachi's rate is the one most shops refer to. Saddar and Tariq Road hold many of the city's best-known jewellery shops.",
+     "دوسرے شہروں میں چلنے والا روزانہ کا بینچ مارک عموماً کراچی کی سرافہ ایسوسی ایشن سے جاری ہوتا ہے، اس لیے زیادہ تر دکانیں کراچی کے ریٹ کو ہی حوالہ بناتی ہیں۔ صدر اور طارق روڈ پر شہر کی مشہور زیورات کی دکانیں ہیں۔"),
     ("lahore", "Lahore", "لاہور",
-     "Lahore's jewellery trade is centred on the Sarafa Bazaar in the old city, and many shops across the city follow the same benchmark.",
-     "لاہور میں سونے کا کاروبار زیادہ تر اندرون شہر کے سرافہ بازار کے گرد ہے، اور شہر بھر کی بہت سی دکانیں یہی بینچ مارک اپناتی ہیں۔"),
-    ("islamabad", "Islamabad", "اسلام آباد", "", ""),
+     "Lahore's jewellery trade is centred on the Sarafa Bazaar in the old city, and many shops across the city follow the same benchmark. Liberty Market in Gulberg is another popular place to compare quotes.",
+     "لاہور میں سونے کا کاروبار زیادہ تر اندرون شہر کے سرافہ بازار کے گرد ہے، اور شہر بھر کی بہت سی دکانیں یہی بینچ مارک اپناتی ہیں۔ گلبرگ کی لبرٹی مارکیٹ بھی قیمتوں کا موازنہ کرنے کی مشہور جگہ ہے۔"),
+    ("islamabad", "Islamabad", "اسلام آباد",
+     "In Islamabad most gold shops are in the markets of the older sectors and in Blue Area, and quotes usually track the national benchmark closely.",
+     "اسلام آباد میں سونے کی زیادہ تر دکانیں پرانے سیکٹرز کی مارکیٹوں اور بلیو ایریا میں ہیں، اور قیمتیں عموماً قومی بینچ مارک کے قریب رہتی ہیں۔"),
     ("rawalpindi", "Rawalpindi", "راولپنڈی",
-     "Raja Bazaar is one of the best-known places to buy gold in Rawalpindi.",
-     "راولپنڈی میں راجہ بازار سونا خریدنے کی مشہور جگہوں میں سے ایک ہے۔"),
-    ("peshawar", "Peshawar", "پشاور", "", ""),
-    ("quetta", "Quetta", "کوئٹہ", "", ""),
-    ("faisalabad", "Faisalabad", "فیصل آباد", "", ""),
-    ("multan", "Multan", "ملتان", "", ""),
+     "Raja Bazaar is one of the best-known places to buy gold in Rawalpindi, and its sarafa market serves buyers from across the Potohar region.",
+     "راولپنڈی میں راجہ بازار سونا خریدنے کی مشہور جگہوں میں سے ایک ہے، اور اس کا سرافہ بازار پورے پوٹھوہار کے خریداروں کی خدمت کرتا ہے۔"),
+    ("peshawar", "Peshawar", "پشاور",
+     "Peshawar's old-city bazaars, especially around Chowk Yadgar, are the heart of its gold trade, with strong demand for traditional bridal sets.",
+     "پشاور کے اندرون شہر کے بازار، خاص طور پر چوک یادگار کے آس پاس، سونے کے کاروبار کا مرکز ہیں، جہاں روایتی دلہن کے سیٹوں کی مانگ زیادہ ہے۔"),
+    ("quetta", "Quetta", "کوئٹہ",
+     "Quetta is Balochistan's main gold market; buyers from smaller towns in the province often travel here for wedding jewellery.",
+     "کوئٹہ بلوچستان کی سب سے بڑی سونے کی مارکیٹ ہے؛ صوبے کے چھوٹے شہروں کے خریدار اکثر شادی کے زیورات کے لیے یہاں آتے ہیں۔"),
+    ("faisalabad", "Faisalabad", "فیصل آباد",
+     "Faisalabad's eight bazaars around the Clock Tower include a busy sarafa market serving the whole textile belt.",
+     "فیصل آباد کے گھنٹہ گھر کے گرد آٹھ بازاروں میں ایک مصروف سرافہ بازار بھی ہے جو پورے ٹیکسٹائل علاقے کی خدمت کرتا ہے۔"),
+    ("multan", "Multan", "ملتان",
+     "Multan's Hussain Agahi bazaar is the centre of gold buying in south Punjab, drawing customers from surrounding districts.",
+     "ملتان کا حسین آگاہی بازار جنوبی پنجاب میں سونا خریدنے کا مرکز ہے، جہاں اردگرد کے اضلاع سے گاہک آتے ہیں۔"),
+    ("hyderabad", "Hyderabad", "حیدرآباد",
+     "Hyderabad is Sindh's second city and its Shahi Bazaar is a long-standing centre for gold and silver jewellery in the region.",
+     "حیدرآباد سندھ کا دوسرا بڑا شہر ہے اور اس کا شاہی بازار علاقے میں سونے چاندی کے زیورات کا پرانا مرکز ہے۔"),
+    ("gujranwala", "Gujranwala", "گوجرانوالہ",
+     "Gujranwala's industrial families are big gold buyers, and the city's sarafa market near the old GT Road stays busy through the wedding season.",
+     "گوجرانوالہ کے صنعتی خاندان سونے کے بڑے خریدار ہیں، اور پرانی جی ٹی روڈ کے قریب شہر کا سرافہ بازار شادیوں کے موسم میں مصروف رہتا ہے۔"),
+    ("sialkot", "Sialkot", "سیالکوٹ",
+     "Sialkot's export earnings support a strong local gold market, with many shops concentrated around the old city and Paris Road.",
+     "سیالکوٹ کی برآمدی آمدنی مقامی سونے کی مارکیٹ کو مضبوط رکھتی ہے، اور بہت سی دکانیں اندرون شہر اور پیرس روڈ کے آس پاس ہیں۔"),
+    ("bahawalpur", "Bahawalpur", "بہاولپور",
+     "Bahawalpur serves the Cholistan region, and its bazaars see seasonal demand from farming families after harvests.",
+     "بہاولپور چولستان کے علاقے کا مرکز ہے، اور اس کے بازاروں میں فصل کے بعد کاشتکار خاندانوں کی موسمی مانگ نظر آتی ہے۔"),
+    ("sargodha", "Sargodha", "سرگودھا",
+     "Sargodha is the citrus capital of Pakistan, and gold buying here often follows the kinnow harvest income cycle.",
+     "سرگودھا پاکستان کا ترشاوہ پھلوں کا دارالحکومت ہے، اور یہاں سونے کی خریداری اکثر کنو کی فصل کی آمدنی کے چکر کے ساتھ چلتی ہے۔"),
+    ("sukkur", "Sukkur", "سکھر",
+     "Sukkur sits on the Indus and is the trading hub of upper Sindh, so its sarafa shops serve a wide rural catchment.",
+     "سکھر دریائے سندھ کے کنارے واقع ہے اور بالائی سندھ کا تجارتی مرکز ہے، اس لیے اس کی سرافہ دکانیں وسیع دیہی علاقے کی خدمت کرتی ہیں۔"),
+    ("larkana", "Larkana", "لاڑکانہ",
+     "Larkana is a key market town for north-west Sindh, and wedding-season gold demand here is closely tied to the rice harvest.",
+     "لاڑکانہ شمال مغربی سندھ کا اہم تجارتی شہر ہے، اور یہاں شادیوں کے موسم میں سونے کی مانگ چاول کی فصل سے جڑی ہوتی ہے۔"),
+    ("sheikhupura", "Sheikhupura", "شیخوپورہ",
+     "Sheikhupura's growing industrial estates have expanded its gold market, with most jewellers in the old city bazaars.",
+     "شیخوپورہ کی بڑھتی صنعتی بستیوں نے اس کی سونے کی مارکیٹ کو وسعت دی ہے، اور زیادہ تر جیولر اندرون شہر کے بازاروں میں ہیں۔"),
+    ("rahim-yar-khan", "Rahim Yar Khan", "رحیم یار خان",
+     "Rahim Yar Khan anchors the cotton belt of south Punjab, and its gold shops see strong demand after the cotton season.",
+     "رحیم یار خان جنوبی پنجاب کی کپاس کی پٹی کا مرکز ہے، اور اس کی سونے کی دکانوں پر کپاس کے موسم کے بعد مانگ بڑھ جاتی ہے۔"),
+    ("jhang", "Jhang", "جھنگ",
+     "Jhang is an old market town between the Chenab and Jhelum rivers, serving farming families across the district.",
+     "جھنگ دریائے چناب اور جہلم کے درمیان واقع پرانا تجارتی شہر ہے جو پورے ضلع کے کاشتکار خاندانوں کی خدمت کرتا ہے۔"),
+    ("gujrat", "Gujrat", "گجرات",
+     "Gujrat is famous for fans and pottery, and remittances from its large overseas community also feed local gold buying.",
+     "گجرات پنکھوں اور مٹی کے برتنوں کے لیے مشہور ہے، اور اس کی بڑی بیرون ملک برادری کی ترسیلات بھی مقامی سونے کی خریداری کو سہارا دیتی ہیں۔"),
+    ("kasur", "Kasur", "قصور",
+     "Kasur, near the Indian border, has a traditional bazaar economy where gold is still a preferred form of family savings.",
+     "بھارتی سرحد کے قریب قصور کی معیشت روایتی بازاروں پر مبنی ہے جہاں سونا اب بھی خاندانی بچت کی پسندیدہ شکل ہے۔"),
+    ("mardan", "Mardan", "مردان",
+     "Mardan is Khyber Pakhtunkhwa's second city, and its gold market serves the fertile Peshawar valley towns around it.",
+     "مردان خیبر پختونخوا کا دوسرا بڑا شہر ہے، اور اس کی سونے کی مارکیٹ وادی پشاور کے اردگرد کے قصبوں کی خدمت کرتی ہے۔"),
+    ("abbottabad", "Abbottabad", "ایبٹ آباد",
+     "Abbottabad is the gateway to the northern areas, and its jewellers serve both the city and the Hazara region.",
+     "ایبٹ آباد شمالی علاقوں کا دروازہ ہے، اور اس کے جیولر شہر کے ساتھ پورے ہزارہ خطے کی خدمت کرتے ہیں۔"),
+    ("mirpur", "Mirpur", "میرپور",
+     "Mirpur in Azad Kashmir receives heavy remittances from Britain, which makes its gold market one of the strongest in the region.",
+     "آزاد کشمیر کے میرپور میں برطانیہ سے بھاری ترسیلات آتی ہیں، جس سے اس کی سونے کی مارکیٹ خطے کی مضبوط ترین مارکیٹوں میں سے ایک ہے۔"),
+    ("muzaffarabad", "Muzaffarabad", "مظفرآباد",
+     "Muzaffarabad is the capital of Azad Kashmir, and its bazaars supply gold jewellery to the surrounding mountain valleys.",
+     "مظفرآباد آزاد کشمیر کا دارالحکومت ہے، اور اس کے بازار اردگرد کی پہاڑی وادیوں کو سونے کے زیورات فراہم کرتے ہیں۔"),
+    ("gilgit", "Gilgit", "گلگت",
+     "Gilgit is the main trading town of Gilgit-Baltistan; gold arrives here from down-country markets, so making charges can run higher.",
+     "گلگت گلگت بلتستان کا مرکزی تجارتی شہر ہے؛ سونا یہاں نیچے کے شہروں کی مارکیٹوں سے آتا ہے، اس لیے میکنگ چارجز زیادہ ہو سکتے ہیں۔"),
+    ("sahiwal", "Sahiwal", "ساہیوال",
+     "Sahiwal is a major agricultural market in central Punjab, and gold demand here rises after wheat and maize harvests.",
+     "ساہیوال وسطی پنجاب کی بڑی زرعی منڈی ہے، اور یہاں سونے کی مانگ گندم اور مکئی کی فصل کے بعد بڑھتی ہے۔"),
 ]
 
 MONTHS_UR = ["جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"]
@@ -74,6 +138,74 @@ R = {k: rate(k) for k, _ in KARATS}
 CHG = B - CFG["prev_tola_24k"]
 PCT = abs(CHG) / CFG["prev_tola_24k"] * 100
 
+# ---------- extended data (silver, petrol, FX, countries) ----------
+OZ_G = 31.1034768
+FX = CFG.get("fx", {})            # units of currency per 1 USD
+SPOT = CFG.get("spot_usd_oz")     # gold USD per troy ounce
+SILVER_OZ = CFG.get("silver_usd_oz")
+PETROL = CFG.get("petrol", {})
+
+COUNTRIES = [
+    # slug, English, Urdu, ur-slug, currency code, symbol, note en, note ur
+    ("usa", "USA", "امریکہ", "america", "USD", "$",
+     "In the United States gold is quoted per troy ounce, and most buyers pay a premium over spot for coins and bars.",
+     "امریکہ میں سونا فی ٹرائے اونس کے حساب سے کوٹ ہوتا ہے، اور زیادہ تر خریدار سکوں اور بسکٹوں پر اسپاٹ سے اوپر پریمیم دیتے ہیں۔"),
+    ("uk", "United Kingdom", "برطانیہ", "bartania", "GBP", "£",
+     "In the UK gold is quoted per troy ounce in pounds; investment gold bars and coins are VAT-free, unlike jewellery.",
+     "برطانیہ میں سونا پاؤنڈ میں فی ٹرائے اونس کوٹ ہوتا ہے؛ سرمایہ کاری والے بسکٹ اور سکے زیورات کے برعکس وی اے ٹی سے مستثنیٰ ہیں۔"),
+    ("india", "India", "انڈیا", "india", "INR", "₹",
+     "India is one of the world's biggest gold consumers; rates are usually quoted per 10 grams and include import duty and GST.",
+     "انڈیا دنیا کے سب سے بڑے سونے کے صارفین میں سے ہے؛ ریٹ عموماً فی 10 گرام کوٹ ہوتا ہے اور اس میں درآمدی ڈیوٹی اور جی ایس ٹی شامل ہوتا ہے۔"),
+    ("uae", "UAE", "متحدہ عرب امارات", "uae", "AED", "AED ",
+     "Dubai is a global gold hub and UAE rates are quoted per gram with low making charges, which attracts many Pakistani buyers.",
+     "دبئی عالمی سونے کا مرکز ہے اور امارات میں ریٹ فی گرام کم میکنگ چارجز کے ساتھ ملتا ہے، جو بہت سے پاکستانی خریداروں کو کھینچتا ہے۔"),
+    ("saudi-arabia", "Saudi Arabia", "سعودی عرب", "saudi-arab", "SAR", "SAR ",
+     "In Saudi Arabia gold is quoted per gram in riyals, and 21K and 22K jewellery is the most common.",
+     "سعودی عرب میں سونا ریال میں فی گرام کوٹ ہوتا ہے، اور 21 اور 22 قیراط کے زیورات سب سے عام ہیں۔"),
+    ("canada", "Canada", "کینیڈا", "canada", "CAD", "C$",
+     "Canada is a major gold-mining country and prices are quoted per troy ounce in Canadian dollars.",
+     "کینیڈا سونے کی کان کنی کا بڑا ملک ہے اور قیمتیں کینیڈین ڈالر میں فی ٹرائے اونس کوٹ ہوتی ہیں۔"),
+    ("australia", "Australia", "آسٹریلیا", "australia", "AUD", "A$",
+     "Australia is among the top gold producers; local prices are quoted per troy ounce in Australian dollars.",
+     "آسٹریلیا سونے کے بڑے پیدا کنندگان میں شامل ہے؛ مقامی قیمتیں آسٹریلین ڈالر میں فی ٹرائے اونس کوٹ ہوتی ہیں۔"),
+    ("bangladesh", "Bangladesh", "بنگلہ دیش", "bangladesh", "BDT", "৳",
+     "In Bangladesh gold is traditionally weighed in bhori (about 11.664 g, like the tola) and quoted in taka.",
+     "بنگلہ دیش میں سونا روایتی طور پر بھوری (تقریباً 11.664 گرام، تولے کی طرح) میں تولا جاتا ہے اور ٹکا میں کوٹ ہوتا ہے۔"),
+]
+
+CURRENCIES = [
+    # code, English, Urdu, ur-slug
+    ("USD", "US Dollar", "امریکی ڈالر", "dollar"),
+    ("GBP", "British Pound", "برطانوی پاؤنڈ", "pound"),
+    ("EUR", "Euro", "یورو", "euro"),
+    ("AED", "UAE Dirham", "اماراتی درہم", "dirham"),
+    ("SAR", "Saudi Riyal", "سعودی ریال", "riyal"),
+    ("INR", "Indian Rupee", "بھارتی روپیہ", "indian-rupee"),
+    ("CAD", "Canadian Dollar", "کینیڈین ڈالر", "canadian-dollar"),
+    ("AUD", "Australian Dollar", "آسٹریلین ڈالر", "australian-dollar"),
+    ("CNY", "Chinese Yuan", "چینی یوان", "yuan"),
+    ("QAR", "Qatari Riyal", "قطری ریال", "qatari-riyal"),
+    ("KWD", "Kuwaiti Dinar", "کویتی دینار", "kuwaiti-dinar"),
+    ("BDT", "Bangladeshi Taka", "بنگلہ دیشی ٹکا", "taka"),
+]
+
+
+def fx_pkr(code):
+    """PKR per 1 unit of code, from USD-based FX table."""
+    if code == "PKR":
+        return 1.0
+    if FX.get("PKR") and FX.get(code):
+        return FX["PKR"] / FX[code]
+    return None
+
+
+def gold_local(code):
+    """24K gold price per gram in the given currency, from spot."""
+    if SPOT and FX.get(code):
+        return SPOT / OZ_G * FX[code]
+    return None
+
+
 
 def date_label():
     if LANG == "ur":
@@ -104,9 +236,27 @@ def source_text():
 
 # ---------- paths ----------
 def page_path(key, lang):
-    if lang == "en":
-        return "" if key == "home" else f"gold-rate-{key}.html"
-    return "ur/" if key == "home" else f"ur/sone-ka-rate-{key}.html"
+    if key == "home":
+        return "" if lang == "en" else "ur/"
+    if key == "silver":
+        return "silver-rate-in-pakistan.html" if lang == "en" else "ur/chandi-ka-rate.html"
+    if key == "petrol":
+        return "petrol-price-in-pakistan.html" if lang == "en" else "ur/petrol-ki-qeemat.html"
+    if key == "currency":
+        return "currency-rates-in-pakistan.html" if lang == "en" else "ur/currency-rate.html"
+    if key.startswith("cur:"):
+        code = key[4:]
+        if lang == "en":
+            return f"{code.lower()}-to-pkr.html"
+        ur = next(c[3] for c in CURRENCIES if c[0] == code)
+        return f"ur/{ur}-ka-rate.html"
+    if key.startswith("country:"):
+        slug = key[8:]
+        if lang == "en":
+            return f"gold-rate-in-{slug}.html"
+        ur = next(c[3] for c in COUNTRIES if c[0] == slug)
+        return f"ur/{ur}-mein-sone-ka-rate.html"
+    return f"gold-rate-{key}.html" if lang == "en" else f"ur/sone-ka-rate-{key}.html"
 
 
 def url_of(key, lang=None):
@@ -256,8 +406,9 @@ def head(title, desc, key, jsonld=None):
     return f"""<!doctype html>
 <html lang="{LANG}"{d}>
 <head>
-<meta charset="utf-8"><meta name="google-site-verification" content="us3ZVh2wpsgg7wSjWsv6lqMSGFXQXHYgoQlYcRmcPEk" />
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="us3ZVh2wpsgg7wSjWsv6lqMSGFXQXHYgoQlYcRmcPEk">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
@@ -283,7 +434,7 @@ def nav(key):
     home = url_of("home")
     return f"""<nav class="nav" aria-label="{t('Main', 'مینو')}">
 <a class="brand" href="{home}"><span class="coin">Au</span><b>{e(NAME)}</b></a>
-<div class="links"><a href="{home}#rates">{t('Rates', 'ریٹ')}</a><a href="{home}#calculator">{t('Calculator', 'کیلکولیٹر')}</a><a href="{home}#cities">{t('Cities', 'شہر')}</a><a href="{home}#faq">{t('FAQ', 'سوالات')}</a><a class="lang" href="{url_of(key, other)}" hreflang="{other}" lang="{other}">{switch}</a></div>
+<div class="links"><a href="{home}#rates">{t('Rates', 'ریٹ')}</a><a href="{home}#calculator">{t('Calculator', 'کیلکولیٹر')}</a><a href="{home}#cities">{t('Cities', 'شہر')}</a><a href="{url_of('silver')}">{t('Silver', 'چاندی')}</a><a href="{url_of('petrol')}">{t('Petrol', 'پیٹرول')}</a><a href="{url_of('currency')}">{t('Currency', 'کرنسی')}</a><a href="{home}#faq">{t('FAQ', 'سوالات')}</a><a class="lang" href="{url_of(key, other)}" hreflang="{other}" lang="{other}">{switch}</a></div>
 </nav>"""
 
 
@@ -449,7 +600,7 @@ def footer():
 <div class="top">
 <div><div style="display:flex;align-items:center;gap:12px"><span class="coin" style="width:36px;height:36px;font-size:14px">Au</span><b style="font-family:'Space Grotesk',sans-serif;font-size:20px;color:#F3EDDD">{e(NAME)}</b></div>
 <p style="margin:16px 0 0;font-size:15px;line-height:1.7;max-width:46ch">{t('Daily gold reference rates for Pakistan, in tola, 10 grams and grams.', 'پاکستان میں سونے کے روزانہ ریفرنس ریٹ، تولہ، 10 گرام اور گرام میں۔')}</p></div>
-<div class="links"><a href="{home}#rates">{t('Rates', 'ریٹ')}</a><a href="{home}#calculator">{t('Calculator', 'کیلکولیٹر')}</a><a href="{home}#cities">{t('Cities', 'شہر')}</a><a href="{home}#faq">{t('FAQ', 'سوالات')}</a></div>
+<div class="links"><a href="{home}#rates">{t('Rates', 'ریٹ')}</a><a href="{home}#calculator">{t('Calculator', 'کیلکولیٹر')}</a><a href="{home}#cities">{t('Cities', 'شہر')}</a><a href="{url_of('silver')}">{t('Silver', 'چاندی')}</a><a href="{url_of('petrol')}">{t('Petrol', 'پیٹرول')}</a><a href="{url_of('currency')}">{t('Currency', 'کرنسی')}</a><a href="{home}#faq">{t('FAQ', 'سوالات')}</a></div>
 </div>
 <p class="legal">{e(legal)}{e(src)}{attrib}</p>
 </div></footer>
@@ -488,7 +639,7 @@ def home():
             + hero("home", t("Gold Rate in Pakistan Today", "پاکستان میں آج سونے کا ریٹ"), "آج کا سونے کا ریٹ — فی تولہ" if LANG == "en" else "",
                    t("Daily reference prices for 24K, 22K, 21K, 20K and 18K gold per tola, 10 grams and gram, plus a free calculator for your own weight.",
                      "24، 22، 21، 20 اور 18 قیراط سونے کی فی تولہ، فی 10 گرام اور فی گرام روزانہ قیمتیں، اور اپنے وزن کا حساب لگانے کے لیے مفت کیلکولیٹر۔"))
-            + "<main>" + rates_table("Pakistan", "پاکستان") + calculator() + cities_section() + factors() + adslot() + faq(faqs) + "</main>" + footer())
+            + "<main>" + rates_table("Pakistan", "پاکستان") + calculator() + cities_section() + more_rates_section() + factors() + adslot() + faq(faqs) + "</main>" + footer())
 
 
 def city_page(slug, en, ur, note_en, note_ur):
@@ -546,6 +697,329 @@ def city_page(slug, en, ur, note_en, note_ur):
             + "<main>" + rates_table(en, ur) + calculator() + about + adslot() + faq(faqs) + other + "</main>" + footer())
 
 
+
+# ---------- extended pages ----------
+def hero_simple(key, h1, lead, card_lab, card_big, card_sub, crumbs_html=""):
+    return f"""<header class="hero dk"><div class="wrap">
+{nav(key)}
+{crumbs_html}
+<div class="herogrid">
+<div class="col">
+<div class="pill"><i></i>{e(t('Updated', 'اپ ڈیٹ'))} · {e(date_label())}</div>
+<h1>{e(h1)}</h1>
+<p class="lead">{e(lead)}</p>
+<div class="btns"><a class="btn gold" href="{url_of('home')}">{t('Gold rate in Pakistan', 'پاکستان میں سونے کا ریٹ')}</a><a class="btn line" href="{url_of('currency')}">{t('Currency rates', 'کرنسی ریٹ')}</a></div>
+</div>
+<div class="card">
+<div class="lab">{e(card_lab)}</div>
+<div class="big">{e(card_big)}</div>
+<div class="mini"><div><small>{e(card_sub)}</small></div></div>
+</div>
+</div>
+</div></header>"""
+
+
+def crumbs(items):
+    parts = " › ".join(f'<a href="{u}">{e(n)}</a>' if u else e(n) for n, u in items)
+    return f'<div class="crumbs">{parts}</div>'
+
+
+def country_chips(current=None):
+    out = []
+    for slug, en, ur, *_ in COUNTRIES:
+        cur = ' aria-current="page"' if slug == current else ""
+        out.append(f'<a class="chip" href="{url_of("country:" + slug)}"{cur}>{t(en, ur)}</a>')
+    return "".join(out)
+
+
+def more_rates_section():
+    cards = [
+        ("silver", t("Silver rate in Pakistan", "پاکستان میں چاندی کا ریٹ"),
+         t("Chandi ka rate per tola, 10 grams and gram, updated daily.", "چاندی کا ریٹ فی تولہ، 10 گرام اور گرام، روزانہ اپ ڈیٹ۔")),
+        ("petrol", t("Petrol price in Pakistan", "پاکستان میں پیٹرول کی قیمت"),
+         t("Latest notified petrol and diesel price per litre.", "پیٹرول اور ڈیزل کی تازہ ترین سرکاری قیمت فی لیٹر۔")),
+        ("currency", t("Currency rates in Pakistan", "پاکستان میں کرنسی ریٹ"),
+         t("Dollar, pound, euro, dirham, riyal and more in Pakistani rupees.", "ڈالر، پاؤنڈ، یورو، درہم، ریال اور دیگر کرنسیاں پاکستانی روپوں میں۔")),
+    ]
+    card_html = "".join(
+        f'<div><b>{i+1:02d}</b><h3><a href="{url_of(k)}" style="color:inherit;text-decoration:none">{e(h)}</a></h3><p>{e(p)}</p></div>'
+        for i, (k, h, p) in enumerate(cards))
+    return f"""<section id="more" style="padding-top:0"><div class="wrap">
+<div class="eyebrow">{t('More rates', 'مزید ریٹ')}</div>
+<h2>{t('Silver, petrol and currency rates', 'چاندی، پیٹرول اور کرنسی کے ریٹ')}</h2>
+<div class="cards">{card_html}</div>
+<h2 style="margin-top:48px">{t('Gold rate by country', 'ملک کے مطابق سونے کا ریٹ')}</h2>
+<p class="sub">{t('Gold prices in the USA, UK, India, UAE, Saudi Arabia and more, in local currency.',
+                  'امریکہ، برطانیہ، انڈیا، امارات، سعودی عرب اور دیگر ممالک میں سونے کی قیمتیں مقامی کرنسی میں۔')}</p>
+<div class="chips">{country_chips()}</div>
+</div></section>"""
+
+
+def fmt2(n):
+    return f"{n:,.2f}"
+
+
+def country_page(c):
+    slug, en, ur, _urs, code, sym, note_en, note_ur = c
+    name = t(en, ur)
+    dl = date_label()
+    g = gold_local(code) or 0
+    rows = []
+    for k, _tag in KARATS:
+        f = k / 24
+        rows.append(f'<tr{" class=top" if k == 24 else ""}><th scope="row">{kname(k)}</th>'
+                    f'<td>{sym}{fmt2(g * TOLA_G * f)}</td><td>{sym}{fmt2(g * 10 * f)}</td>'
+                    f'<td>{sym}{fmt2(g * f)}</td><td>{sym}{fmt2(g * OZ_G * f)}</td></tr>')
+    faqs = [
+        (t(f"What is the gold rate in {en} today?", f"{ur} میں آج سونے کا ریٹ کیا ہے؟"),
+         t(f"On {dl} 24K gold in {en} is about {sym}{fmt2(g)} per gram, {sym}{fmt2(g*10)} per 10 grams and {sym}{fmt2(g*OZ_G)} per troy ounce, based on the international spot price.",
+           f"{dl} کو {ur} میں 24 قیراط سونا تقریباً {sym}{fmt2(g)} فی گرام، {sym}{fmt2(g*10)} فی 10 گرام اور {sym}{fmt2(g*OZ_G)} فی ٹرائے اونس ہے، عالمی اسپاٹ قیمت کی بنیاد پر۔")),
+        (t(f"How much is 1 tola of gold in {en}?", f"{ur} میں ایک تولہ سونا کتنے کا ہے؟"),
+         t(f"One tola (11.664 g) of 24K gold is about {sym}{fmt2(g*TOLA_G)} in {en} today, before any dealer premium or making charges.",
+           f"آج {ur} میں 24 قیراط سونے کا ایک تولہ (11.664 گرام) تقریباً {sym}{fmt2(g*TOLA_G)} کا ہے، ڈیلر پریمیم یا میکنگ چارجز کے بغیر۔")),
+        (t("Why can shop prices differ from this rate?", "دکان کی قیمت اس ریٹ سے مختلف کیوں ہو سکتی ہے؟"),
+         t("This page converts the international spot price into local currency. Jewellers add making charges, wastage, taxes where they apply, and their own margin.",
+           "یہ صفحہ عالمی اسپاٹ قیمت کو مقامی کرنسی میں بدلتا ہے۔ جیولر اس پر میکنگ چارجز، ضیاع، جہاں لاگو ہو ٹیکس، اور اپنا منافع لگاتے ہیں۔")),
+    ]
+    title = t(f"Gold Rate in {en} Today ({dl}) – Per Gram & Tola | {NAME}",
+              f"{ur} میں سونے کا ریٹ آج ({dl}) – فی گرام اور تولہ | {NAME}")
+    desc = t(f"Gold rate in {en} today: 24K {sym}{fmt2(g)} per gram, {sym}{fmt2(g*TOLA_G)} per tola. 22K, 21K, 20K and 18K prices in {code}.",
+             f"{ur} میں آج سونے کا ریٹ: 24 قیراط {sym}{fmt2(g)} فی گرام، {sym}{fmt2(g*TOLA_G)} فی تولہ۔ 22، 21، 20 اور 18 قیراط کی قیمتیں۔")
+    key = "country:" + slug
+    body = f"""<main>
+<section id="rates"><div class="wrap">
+<div class="eyebrow">{t("Today's rates", 'آج کے ریٹ')}</div>
+<h2>{e(t(f'Gold price in {en} by karat', f'{ur} میں قیراط کے مطابق سونے کی قیمت'))}</h2>
+<p class="sub">{e(t(f'All prices in {code}, converted from the international spot price. Dealer premiums, making charges and taxes are not included.',
+                     f'تمام قیمتیں {code} میں ہیں، عالمی اسپاٹ قیمت سے تبدیل شدہ۔ ڈیلر پریمیم، میکنگ چارجز اور ٹیکس شامل نہیں۔'))}</p>
+<div class="tablebox"><table>
+<thead><tr><th scope="col">{t('Karat', 'قیراط')}</th><th scope="col">{t('Per tola', 'فی تولہ')}</th><th scope="col">{t('Per 10 g', 'فی 10 گرام')}</th><th scope="col">{t('Per gram', 'فی گرام')}</th><th scope="col">{t('Per ounce', 'فی اونس')}</th></tr></thead>
+<tbody>{chr(10).join(rows)}</tbody></table></div>
+<p class="note">{e(t(note_en, note_ur))}</p>
+</div></section>
+{adslot()}
+{faq(faqs)}
+<section id="countries" style="padding-top:0"><div class="wrap">
+<div class="eyebrow">{t('Other countries', 'دوسرے ممالک')}</div>
+<h2>{t('Gold rate in other countries', 'دوسرے ممالک میں سونے کا ریٹ')}</h2>
+<div class="chips">{country_chips(slug)}</div>
+</div></section>
+</main>"""
+    return (head(title, desc, key, faq_ld(faqs))
+            + hero_simple(key, t(f"Gold Rate in {en} Today", f"{ur} میں آج سونے کا ریٹ"),
+                          t(f"Today's 24K, 22K, 21K, 20K and 18K gold prices for {en} in {code}, per gram, 10 grams, tola and ounce.",
+                            f"{ur} کے لیے 24، 22، 21، 20 اور 18 قیراط سونے کی آج کی قیمتیں {code} میں، فی گرام، 10 گرام، تولہ اور اونس۔"),
+                          t(f"24K gold · per gram ({code})", f"24 قیراط سونا · فی گرام ({code})"),
+                          f"{sym}{fmt2(g)}",
+                          t(f"Per tola {sym}{fmt2(g*TOLA_G)} · Per ounce {sym}{fmt2(g*OZ_G)}",
+                            f"فی تولہ {sym}{fmt2(g*TOLA_G)} · فی اونس {sym}{fmt2(g*OZ_G)}"),
+                          crumbs([(t("Home", "ہوم"), url_of("home")), (name, None)]))
+            + body + footer())
+
+
+def silver_page():
+    dl = date_label()
+    pkr = FX.get("PKR")
+    per_g = (SILVER_OZ / OZ_G * pkr) if (SILVER_OZ and pkr) else 0
+    tola, g10 = per_g * TOLA_G, per_g * 10
+    faqs = [
+        (t("What is the silver rate in Pakistan today?", "آج پاکستان میں چاندی کا ریٹ کیا ہے؟"),
+         t(f"On {dl} the estimated silver rate is {money(tola)} per tola, {money(g10)} per 10 grams and {money(per_g)} per gram, based on the international silver price.",
+           f"{dl} کو چاندی کا اندازاً ریٹ {money(tola)} فی تولہ، {money(g10)} فی 10 گرام اور {money(per_g)} فی گرام ہے، عالمی چاندی کی قیمت کی بنیاد پر۔")),
+        (t("How much is 1 tola of silver?", "ایک تولہ چاندی کتنے کی ہے؟"),
+         t(f"One tola (11.664 g) of silver is about {money(tola)} today before making charges.",
+           f"آج ایک تولہ (11.664 گرام) چاندی تقریباً {money(tola)} کی ہے، میکنگ چارجز کے بغیر۔")),
+        (t("Is silver a good investment in Pakistan?", "کیا پاکستان میں چاندی اچھی سرمایہ کاری ہے؟"),
+         t("Silver is far cheaper per tola than gold and its price moves more sharply, both up and down. This page only reports the rate; it is not investment advice.",
+           "چاندی فی تولہ سونے سے کہیں سستی ہے اور اس کی قیمت زیادہ تیزی سے اوپر نیچے ہوتی ہے۔ یہ صفحہ صرف ریٹ بتاتا ہے، سرمایہ کاری کا مشورہ نہیں۔")),
+    ]
+    title = t(f"Silver Rate in Pakistan Today ({dl}) – Per Tola & Gram | {NAME}",
+              f"پاکستان میں چاندی کا ریٹ آج ({dl}) – فی تولہ اور گرام | {NAME}")
+    desc = t(f"Silver rate in Pakistan today: Rs {fmt(tola)} per tola, Rs {fmt(g10)} per 10 grams, Rs {fmt(per_g)} per gram. Chandi ka rate updated daily.",
+             f"پاکستان میں آج چاندی کا ریٹ: Rs {fmt(tola)} فی تولہ، Rs {fmt(g10)} فی 10 گرام، Rs {fmt(per_g)} فی گرام۔")
+    rows = "".join(
+        f'<tr{" class=top" if i == 0 else ""}><th scope="row">{e(lab)}</th><td>Rs {fmt(v)}</td></tr>'
+        for i, (lab, v) in enumerate([
+            (t("Per tola (11.664 g)", "فی تولہ (11.664 گرام)"), tola),
+            (t("Per 10 grams", "فی 10 گرام"), g10),
+            (t("Per gram", "فی گرام"), per_g),
+            (t("Per kilogram", "فی کلوگرام"), per_g * 1000),
+        ]))
+    body = f"""<main>
+<section id="rates"><div class="wrap">
+<div class="eyebrow">{t("Today's rate", 'آج کا ریٹ')}</div>
+<h2>{t('Silver price in Pakistan', 'پاکستان میں چاندی کی قیمت')}</h2>
+<p class="sub">{e(t('Estimated from the international silver price and the dollar-rupee rate, so jeweller quotes can differ. Making charges are not included.',
+                     'عالمی چاندی کی قیمت اور ڈالر روپے کے ریٹ سے اندازاً حساب، اس لیے جیولر کے ریٹ میں فرق ہو سکتا ہے۔ میکنگ چارجز شامل نہیں۔'))}</p>
+<div class="tablebox"><table>
+<thead><tr><th scope="col">{t('Unit', 'اکائی')}</th><th scope="col">{t('Price', 'قیمت')}</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+<p class="note">{e(t(f"International silver: ${SILVER_OZ:,.2f} per troy ounce. Indicative only.", f"عالمی چاندی: ${SILVER_OZ:,.2f} فی ٹرائے اونس۔ صرف رہنمائی کے لیے۔")) if SILVER_OZ else ""}</p>
+</div></section>
+{adslot()}
+{faq(faqs)}
+</main>"""
+    return (head(title, desc, "silver", faq_ld(faqs))
+            + hero_simple("silver", t("Silver Rate in Pakistan Today", "پاکستان میں آج چاندی کا ریٹ"),
+                          t("Daily chandi ka rate per tola, 10 grams, gram and kilogram, estimated from the international silver price.",
+                            "چاندی کا روزانہ ریٹ فی تولہ، 10 گرام، گرام اور کلوگرام، عالمی قیمت سے اندازاً۔"),
+                          t("Silver · per tola", "چاندی · فی تولہ"), f"Rs {fmt(tola)}",
+                          t(f"Per 10 g Rs {fmt(g10)} · Per gram Rs {fmt(per_g)}", f"فی 10 گرام Rs {fmt(g10)} · فی گرام Rs {fmt(per_g)}"),
+                          crumbs([(t("Home", "ہوم"), url_of("home")), (t("Silver", "چاندی"), None)]))
+            + body + footer())
+
+
+def petrol_page():
+    petrol = PETROL.get("petrol")
+    diesel = PETROL.get("diesel")
+    eff = PETROL.get("effective_label", date_label())
+    faqs = [
+        (t("What is the petrol price in Pakistan today?", "آج پاکستان میں پیٹرول کی قیمت کیا ہے؟"),
+         t(f"The latest notified petrol price is Rs {petrol:,.2f} per litre, effective {eff}.",
+           f"پیٹرول کی تازہ ترین سرکاری قیمت Rs {petrol:,.2f} فی لیٹر ہے، {eff} سے نافذ۔")),
+        (t("What is the diesel price in Pakistan?", "پاکستان میں ڈیزل کی قیمت کیا ہے؟"),
+         t(f"High-speed diesel is Rs {diesel:,.2f} per litre, effective {eff}.",
+           f"ہائی اسپیڈ ڈیزل Rs {diesel:,.2f} فی لیٹر ہے، {eff} سے نافذ۔")),
+        (t("Is the petrol price the same in every city?", "کیا ہر شہر میں پیٹرول کی قیمت ایک جیسی ہے؟"),
+         t("Petrol and diesel carry one national notified ceiling price, so the rate is the same in Karachi, Lahore, Islamabad and other cities, apart from any local freight adjustment.",
+           "پیٹرول اور ڈیزل کی ایک قومی سرکاری زیادہ سے زیادہ قیمت ہوتی ہے، اس لیے کراچی، لاہور، اسلام آباد اور دیگر شہروں میں ریٹ ایک جیسا ہے، مقامی کرایہ ایڈجسٹمنٹ کے سوا۔")),
+        (t("How often do petrol prices change?", "پیٹرول کی قیمتیں کتنی بار بدلتی ہیں؟"),
+         t("Prices are revised by the government on OGRA's recommendation, usually every fortnight, though they can change more often when international oil prices move sharply.",
+           "قیمتیں حکومت اوگرا کی سفارش پر بدلتی ہے، عموماً ہر پندرہ دن بعد، البتہ عالمی تیل کی قیمت میں بڑی تبدیلی پر اس سے جلد بھی بدل سکتی ہیں۔")),
+    ]
+    title = t(f"Petrol Price in Pakistan Today – Rs {petrol:,.0f} per Litre | {NAME}",
+              f"پاکستان میں پیٹرول کی قیمت آج – Rs {petrol:,.0f} فی لیٹر | {NAME}")
+    desc = t(f"Petrol price in Pakistan today is Rs {petrol:,.2f} per litre and diesel Rs {diesel:,.2f} per litre, effective {eff}.",
+             f"پاکستان میں آج پیٹرول Rs {petrol:,.2f} فی لیٹر اور ڈیزل Rs {diesel:,.2f} فی لیٹر ہے، {eff} سے نافذ۔")
+    rows = "".join(
+        f'<tr{" class=top" if i == 0 else ""}><th scope="row">{e(lab)}</th><td>Rs {v:,.2f}</td></tr>'
+        for i, (lab, v) in enumerate([
+            (t("Petrol (motor spirit)", "پیٹرول"), petrol),
+            (t("High-speed diesel", "ہائی اسپیڈ ڈیزل"), diesel),
+        ]))
+    body = f"""<main>
+<section id="rates"><div class="wrap">
+<div class="eyebrow">{t("Latest notified prices", 'تازہ ترین سرکاری قیمتیں')}</div>
+<h2>{t('Fuel prices in Pakistan', 'پاکستان میں ایندھن کی قیمتیں')}</h2>
+<p class="sub">{e(t(f"These are the latest government-notified prices, effective {eff}. They stay in force until the next revision is announced.",
+                     f"یہ حکومت کی تازہ ترین سرکاری قیمتیں ہیں، {eff} سے نافذ۔ اگلی تبدیلی کے اعلان تک یہی لاگو رہیں گی۔"))}</p>
+<div class="tablebox"><table>
+<thead><tr><th scope="col">{t('Fuel', 'ایندھن')}</th><th scope="col">{t('Price per litre', 'قیمت فی لیٹر')}</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+<p class="note">{e(t(f"Effective: {eff}. Source: {PETROL.get('source', 'OGRA notification')}.", f"نافذ: {eff}۔ ماخذ: {PETROL.get('source_ur', PETROL.get('source', 'اوگرا نوٹیفکیشن'))}۔"))}</p>
+</div></section>
+{adslot()}
+{faq(faqs)}
+</main>"""
+    return (head(title, desc, "petrol", faq_ld(faqs))
+            + hero_simple("petrol", t("Petrol Price in Pakistan Today", "پاکستان میں آج پیٹرول کی قیمت"),
+                          t(f"Latest notified petrol and diesel prices per litre, effective {eff}.",
+                            f"پیٹرول اور ڈیزل کی تازہ ترین سرکاری قیمتیں فی لیٹر، {eff} سے نافذ۔"),
+                          t("Petrol · per litre", "پیٹرول · فی لیٹر"), f"Rs {petrol:,.2f}",
+                          t(f"Diesel Rs {diesel:,.2f} per litre · Effective {eff}", f"ڈیزل Rs {diesel:,.2f} فی لیٹر · نافذ {eff}"),
+                          crumbs([(t("Home", "ہوم"), url_of("home")), (t("Petrol", "پیٹرول"), None)]))
+            + body + footer())
+
+
+def currency_page():
+    dl = date_label()
+    rows = []
+    for code, en, ur, _s in CURRENCIES:
+        v = fx_pkr(code)
+        if v is None:
+            continue
+        rows.append(f'<tr><th scope="row"><a href="{url_of("cur:" + code)}">{code} · {t(en, ur)}</a></th>'
+                    f'<td>Rs {v:,.2f}</td><td>Rs {v*100:,.0f}</td></tr>')
+    usd = fx_pkr("USD") or 0
+    faqs = [
+        (t("What is the dollar rate in Pakistan today?", "آج پاکستان میں ڈالر کا ریٹ کیا ہے؟"),
+         t(f"On {dl} one US dollar is about Rs {usd:,.2f} at the interbank-based reference rate. Open-market and money-changer rates can differ.",
+           f"{dl} کو ایک امریکی ڈالر تقریباً Rs {usd:,.2f} کا ہے، انٹر بینک بنیاد ریفرنس ریٹ پر۔ اوپن مارکیٹ اور منی چینجر کے ریٹ مختلف ہو سکتے ہیں۔")),
+        (t("Are these open-market rates?", "کیا یہ اوپن مارکیٹ کے ریٹ ہیں؟"),
+         t("No. These are reference rates worked out from international exchange rates. The rate you get from a bank or money changer includes their spread.",
+           "نہیں۔ یہ عالمی شرح مبادلہ سے نکالے گئے ریفرنس ریٹ ہیں۔ بینک یا منی چینجر سے ملنے والے ریٹ میں ان کا مارجن شامل ہوتا ہے۔")),
+    ]
+    title = t(f"Currency Rates in Pakistan Today ({dl}) – Dollar, Pound, Euro | {NAME}",
+              f"پاکستان میں کرنسی ریٹ آج ({dl}) – ڈالر، پاؤنڈ، یورو | {NAME}")
+    desc = t(f"Currency rates in Pakistan today: 1 USD = Rs {usd:,.2f}. Pound, euro, dirham, riyal and more in Pakistani rupees.",
+             f"پاکستان میں آج کرنسی ریٹ: 1 ڈالر = Rs {usd:,.2f}۔ پاؤنڈ، یورو، درہم، ریال اور دیگر کرنسیاں پاکستانی روپوں میں۔")
+    body = f"""<main>
+<section id="rates"><div class="wrap">
+<div class="eyebrow">{t("Today's rates", 'آج کے ریٹ')}</div>
+<h2>{t('Foreign currency in Pakistani rupees', 'پاکستانی روپوں میں غیر ملکی کرنسی')}</h2>
+<p class="sub">{e(t('Reference rates from international exchange data, updated daily. Bank and money-changer rates include a spread and can differ.',
+                     'عالمی شرح مبادلہ سے ریفرنس ریٹ، روزانہ اپ ڈیٹ۔ بینک اور منی چینجر کے ریٹ میں مارجن شامل ہوتا ہے اور مختلف ہو سکتے ہیں۔'))}</p>
+<div class="tablebox"><table>
+<thead><tr><th scope="col">{t('Currency', 'کرنسی')}</th><th scope="col">{t('1 unit', '1 یونٹ')}</th><th scope="col">{t('100 units', '100 یونٹ')}</th></tr></thead>
+<tbody>{chr(10).join(rows)}</tbody></table></div>
+</div></section>
+{adslot()}
+{faq(faqs)}
+</main>"""
+    return (head(title, desc, "currency", faq_ld(faqs))
+            + hero_simple("currency", t("Currency Rates in Pakistan Today", "پاکستان میں آج کرنسی ریٹ"),
+                          t("Dollar, pound, euro, dirham, riyal and other currencies in Pakistani rupees, updated daily.",
+                            "ڈالر، پاؤنڈ، یورو، درہم، ریال اور دیگر کرنسیاں پاکستانی روپوں میں، روزانہ اپ ڈیٹ۔"),
+                          t("1 US dollar", "1 امریکی ڈالر"), f"Rs {usd:,.2f}",
+                          t(f"Reference rate · {dl}", f"ریفرنس ریٹ · {dl}"),
+                          crumbs([(t("Home", "ہوم"), url_of("home")), (t("Currency", "کرنسی"), None)]))
+            + body + footer())
+
+
+def currency_detail(cur):
+    code, en, ur, _s = cur
+    name = t(en, ur)
+    dl = date_label()
+    v = fx_pkr(code) or 0
+    rows = "".join(
+        f'<tr{" class=top" if n == 1 else ""}><th scope="row">{n:,} {code}</th><td>Rs {v*n:,.2f}</td></tr>'
+        for n in (1, 10, 50, 100, 500, 1000))
+    faqs = [
+        (t(f"What is the {en} rate in Pakistan today?", f"آج پاکستان میں {ur} کا ریٹ کیا ہے؟"),
+         t(f"On {dl} one {en} ({code}) is about Rs {v:,.2f} at the reference rate.",
+           f"{dl} کو ایک {ur} ({code}) تقریباً Rs {v:,.2f} کا ہے، ریفرنس ریٹ پر۔")),
+        (t(f"How much is 100 {code} in Pakistani rupees?", f"100 {code} پاکستانی روپوں میں کتنے ہیں؟"),
+         t(f"100 {code} is about Rs {v*100:,.0f} today at the reference rate, before any bank or money-changer spread.",
+           f"آج 100 {code} تقریباً Rs {v*100:,.0f} کے ہیں، ریفرنس ریٹ پر، بینک یا منی چینجر کے مارجن کے بغیر۔")),
+        (t(f"How many {code} is 100,000 rupees?", f"ایک لاکھ روپے میں کتنے {code} ہیں؟"),
+         t(f"Rs 100,000 is about {100000/v:,.2f} {code} at today's reference rate." if v else "",
+           f"آج کے ریفرنس ریٹ پر ایک لاکھ روپے تقریباً {100000/v:,.2f} {code} کے برابر ہیں۔" if v else "")),
+    ]
+    title = t(f"{code} to PKR Today ({dl}) – {en} Rate in Pakistan | {NAME}",
+              f"{ur} کا ریٹ آج ({dl}) – {code} سے پاکستانی روپیہ | {NAME}")
+    desc = t(f"1 {code} = Rs {v:,.2f} today in Pakistan. {en} to Pakistani rupee conversion table, updated daily.",
+             f"آج پاکستان میں 1 {code} = Rs {v:,.2f}۔ {ur} سے پاکستانی روپے کی تبدیلی کا جدول، روزانہ اپ ڈیٹ۔")
+    chips = "".join(f'<a class="chip" href="{url_of("cur:" + c[0])}"{" aria-current=page" if c[0] == code else ""}>{c[0]}</a>' for c in CURRENCIES)
+    body = f"""<main>
+<section id="rates"><div class="wrap">
+<div class="eyebrow">{t("Conversion table", 'تبدیلی کا جدول')}</div>
+<h2>{e(t(f'{en} ({code}) to Pakistani rupees', f'{ur} ({code}) سے پاکستانی روپیہ'))}</h2>
+<p class="sub">{e(t('Reference rate from international exchange data. Bank and money-changer rates include a spread and can differ.',
+                     'عالمی شرح مبادلہ سے ریفرنس ریٹ۔ بینک اور منی چینجر کے ریٹ میں مارجن شامل ہوتا ہے اور مختلف ہو سکتے ہیں۔'))}</p>
+<div class="tablebox"><table>
+<thead><tr><th scope="col">{code}</th><th scope="col">{t('Pakistani rupees', 'پاکستانی روپے')}</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+<p class="note">{e(t(f"Inverse: 1 PKR = {1/v:.4f} {code}." if v else "", f"الٹا حساب: 1 روپیہ = {1/v:.4f} {code}۔" if v else ""))}</p>
+</div></section>
+{adslot()}
+{faq(faqs)}
+<section style="padding-top:0"><div class="wrap">
+<div class="eyebrow">{t('Other currencies', 'دوسری کرنسیاں')}</div>
+<h2>{t('More currency rates', 'مزید کرنسی ریٹ')}</h2>
+<div class="chips">{chips}</div>
+</div></section>
+</main>"""
+    key = "cur:" + code
+    return (head(title, desc, key, faq_ld(faqs))
+            + hero_simple(key, t(f"{en} Rate in Pakistan Today", f"پاکستان میں آج {ur} کا ریٹ"),
+                          t(f"Today's {code} to PKR reference rate with a full conversion table.",
+                            f"آج کا {code} سے پاکستانی روپے کا ریفرنس ریٹ مکمل تبدیلی جدول کے ساتھ۔"),
+                          t(f"1 {code}", f"1 {code}"), f"Rs {v:,.2f}",
+                          t(f"100 {code} = Rs {v*100:,.0f} · {dl}", f"100 {code} = Rs {v*100:,.0f} · {dl}"),
+                          crumbs([(t("Home", "ہوم"), url_of("home")), (t("Currency", "کرنسی"), url_of("currency")), (code, None)]))
+            + body + footer())
+
+
 # ---------- write ----------
 def write(path, text):
     full = os.path.join(OUT, path)
@@ -564,8 +1038,16 @@ for LANG in ("en", "ur"):
     write(page_path("home", LANG) + "index.html", home())
     for slug, en, ur, ne, nu in CITIES:
         write(page_path(slug, LANG), city_page(slug, en, ur, ne, nu))
+    for c in COUNTRIES:
+        write(page_path("country:" + c[0], LANG), country_page(c))
+    write(page_path("silver", LANG), silver_page())
+    write(page_path("petrol", LANG), petrol_page())
+    write(page_path("currency", LANG), currency_page())
+    for cur in CURRENCIES:
+        write(page_path("cur:" + cur[0], LANG), currency_detail(cur))
 
-keys = ["home"] + [c[0] for c in CITIES]
+keys = (["home"] + [c[0] for c in CITIES] + ["country:" + c[0] for c in COUNTRIES]
+        + ["silver", "petrol", "currency"] + ["cur:" + c[0] for c in CURRENCIES])
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
 for lang in ("en", "ur"):
     for k in keys:
