@@ -27,8 +27,8 @@
       "https://www.exchangerate-api.com"
     ]
   ],
-  "spot_usd_oz": 3646.7,
-  "silver_usd_oz": 42.82,
+  "spot_usd_oz": 3647.07,
+  "silver_usd_oz": 42.709,
   "fx": {
     "PKR": 276.700268,
     "GBP": 0.782327,
@@ -62,5 +62,5 @@
       "tola_24k": 384700
     }
   ],
-  "updated_time_label": "2:14 PM PKT"
+  "updated_time_label": "2:38 PM PKT"
 }
