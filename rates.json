@@ -1,7 +1,7 @@
 {
   "site_name": "Marketnest",
   "site_url": "https://marketnestpk.pages.dev",
-  "tola_24k": 387300,
+  "tola_24k": 385200,
   "date_label": "21 Dec 2026",
   "date_iso": "2026-12-21",
   "prev_tola_24k": 387336,
@@ -27,8 +27,8 @@
       "https://www.exchangerate-api.com"
     ]
   ],
-  "spot_usd_oz": 3671.89,
-  "silver_usd_oz": 43.258,
+  "spot_usd_oz": 3651.93,
+  "silver_usd_oz": 43.016,
   "fx": {
     "PKR": 276.700268,
     "GBP": 0.782327,
@@ -59,8 +59,8 @@
     },
     {
       "date_iso": "2026-12-21",
-      "tola_24k": 387300
+      "tola_24k": 385200
     }
   ],
-  "updated_time_label": ""
+  "updated_time_label": "8:53 AM PKT"
 }
