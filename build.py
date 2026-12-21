@@ -434,6 +434,7 @@ def head(title, desc, key, jsonld=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0W5J77BTYJ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-0W5J77BTYJ');</script>
 <meta name="google-site-verification" content="us3ZVh2wpsgg7wSjWsv6lqMSGFXQXHYgoQlYcRmcPEk">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
