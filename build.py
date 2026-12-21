@@ -235,6 +235,25 @@ def source_text():
 
 
 # ---------- paths ----------
+TRUST_PAGES = {
+    # key: (english path, urdu path)
+    "about": ("about.html", "ur/hamare-bare-mein.html"),
+    "contact": ("contact.html", "ur/rabta.html"),
+    "privacy": ("privacy-policy.html", "ur/privacy-policy.html"),
+    "disclaimer": ("disclaimer.html", "ur/disclaimer.html"),
+}
+CONTACT_EMAIL = CFG.get("contact_email", "muhammadabid3543@gmail.com")
+SOCIAL_LABELS = [("facebook", "Facebook"), ("youtube", "YouTube"), ("instagram", "Instagram"),
+                 ("tiktok", "TikTok"), ("pinterest", "Pinterest")]
+
+
+def social_links():
+    """(label, url) pairs from rates.json 'social' dict; empty values are skipped."""
+    social = CFG.get("social") or {}
+    return [(label, social[key].strip()) for key, label in SOCIAL_LABELS
+            if isinstance(social.get(key), str) and social[key].strip()]
+
+
 def page_path(key, lang):
     if key == "home":
         return "" if lang == "en" else "ur/"
@@ -244,6 +263,8 @@ def page_path(key, lang):
         return "petrol-price-in-pakistan.html" if lang == "en" else "ur/petrol-ki-qeemat.html"
     if key == "currency":
         return "currency-rates-in-pakistan.html" if lang == "en" else "ur/currency-rate.html"
+    if key in TRUST_PAGES:
+        return TRUST_PAGES[key][0] if lang == "en" else TRUST_PAGES[key][1]
     if key.startswith("cur:"):
         code = key[4:]
         if lang == "en":
@@ -596,12 +617,15 @@ def footer():
     legal = t("Rates are indicative benchmarks, not an offer to buy or sell, and not financial advice. Confirm the final price with your jeweller before you buy or sell.",
               "یہ ریٹ صرف رہنمائی کے لیے ہیں، خرید و فروخت کی پیشکش یا مالی مشورہ نہیں۔ خریدنے یا بیچنے سے پہلے حتمی قیمت اپنے جیولر سے تصدیق کر لیں۔")
     src = t(f" Source: {source_text()}.", f" ماخذ: {source_text()}۔")
+    social_footer = "".join(
+        f'<a href="{e(u)}" rel="noopener" target="_blank">{e(label)}</a>' for label, u in social_links())
     return f"""<footer><div class="wrap">
 <div class="top">
 <div><div style="display:flex;align-items:center;gap:12px"><span class="coin" style="width:36px;height:36px;font-size:14px">Au</span><b style="font-family:'Space Grotesk',sans-serif;font-size:20px;color:#F3EDDD">{e(NAME)}</b></div>
 <p style="margin:16px 0 0;font-size:15px;line-height:1.7;max-width:46ch">{t('Daily gold reference rates for Pakistan, in tola, 10 grams and grams.', 'پاکستان میں سونے کے روزانہ ریفرنس ریٹ، تولہ، 10 گرام اور گرام میں۔')}</p></div>
 <div class="links"><a href="{home}#rates">{t('Rates', 'ریٹ')}</a><a href="{home}#calculator">{t('Calculator', 'کیلکولیٹر')}</a><a href="{home}#cities">{t('Cities', 'شہر')}</a><a href="{url_of('silver')}">{t('Silver', 'چاندی')}</a><a href="{url_of('petrol')}">{t('Petrol', 'پیٹرول')}</a><a href="{url_of('currency')}">{t('Currency', 'کرنسی')}</a><a href="{home}#faq">{t('FAQ', 'سوالات')}</a></div>
 </div>
+<div class="links" style="margin-top:20px"><a href="{url_of('about')}">{t('About', 'ہمارے بارے میں')}</a><a href="{url_of('contact')}">{t('Contact', 'رابطہ')}</a><a href="{url_of('privacy')}">{t('Privacy Policy', 'پرائیویسی پالیسی')}</a><a href="{url_of('disclaimer')}">{t('Disclaimer', 'ڈس کلیمر')}</a>{social_footer}</div>
 <p class="legal">{e(legal)}{e(src)}{attrib}</p>
 </div></footer>
 </body>
@@ -1020,6 +1044,111 @@ def currency_detail(cur):
             + body + footer())
 
 
+# ---------- trust pages (about / contact / privacy / disclaimer) ----------
+def trust_page(key):
+    email_link = f'<a href="mailto:{e(CONTACT_EMAIL)}">{e(CONTACT_EMAIL)}</a>'
+    social = social_links()
+    if social:
+        chips = "".join(f'<a class="chip" href="{e(u)}" rel="noopener" target="_blank">{e(label)}</a>'
+                        for label, u in social)
+        social_html = f'<div class="chips">{chips}</div>'
+    else:
+        social_html = ""
+    pages = {
+        "about": (
+            t(f"About {NAME}", f"{NAME} کے بارے میں"),
+            t(f"{NAME} brings Pakistan's daily gold, silver, petrol and currency rates together in one place, in English and Urdu.",
+              f"{NAME} پاکستان میں سونے، چاندی، پیٹرول اور کرنسی کے روزانہ ریٹ ایک ہی جگہ انگریزی اور اردو میں فراہم کرتا ہے۔"),
+            t("Daily rates", "روزانہ ریٹ"),
+            [
+                (t("What Marketnest is", "مارکیٹ نیسٹ کیا ہے"),
+                 [t("Marketnest is a free rates website for Pakistan. Every day it publishes the gold rate per tola, 10 grams and gram for 24K, 22K, 21K, 20K and 18K gold, city by city, along with the silver rate, petrol and diesel prices, and currency rates against the Pakistani rupee. Gold rates for major countries such as the USA, UK, India, UAE and Saudi Arabia are also included.",
+                    "مارکیٹ نیسٹ پاکستان کے لیے ایک مفت ریٹ ویب سائٹ ہے۔ یہ روزانہ 24، 22، 21، 20 اور 18 قیراط سونے کا ریٹ فی تولہ، 10 گرام اور گرام شہر بہ شہر شائع کرتی ہے، اس کے ساتھ چاندی کا ریٹ، پیٹرول و ڈیزل کی قیمتیں اور پاکستانی روپے کے مقابلے میں کرنسی ریٹ بھی دیتی ہے۔ امریکہ، برطانیہ، انڈیا، امارات اور سعودی عرب جیسے بڑے ممالک کے سونے کے ریٹ بھی شامل ہیں۔")]),
+                (t("Where the numbers come from", "اعداد کہاں سے آتے ہیں"),
+                 [t('Gold and silver prices are worked out from the international spot price published by <a href="https://xaus.com" rel="noopener">xaus.com</a>, converted with the exchange rates from <a href="https://www.exchangerate-api.com" rel="noopener">ExchangeRate-API</a> and adjusted with a small local premium so the figure stays close to the Pakistani market. Petrol and diesel prices are the officially notified (OGRA) prices as reported in the press.',
+                    'سونے اور چاندی کی قیمتیں <a href="https://xaus.com" rel="noopener">xaus.com</a> کی شائع کردہ عالمی اسپاٹ قیمت سے نکالی جاتی ہیں، <a href="https://www.exchangerate-api.com" rel="noopener">ExchangeRate-API</a> کے کرنسی ریٹ سے تبدیل کر کے مقامی مارکیٹ کے مطابق معمولی پریمیم کے ساتھ ایڈجسٹ کی جاتی ہیں۔ پیٹرول اور ڈیزل کی قیمتیں سرکاری (اوگرا) نوٹیفائیڈ قیمتیں ہیں جیسا کہ اخبارات میں رپورٹ ہوتی ہیں۔'),
+                  t("Rates are updated automatically every morning, Pakistan time. Because they are calculated estimates, they can differ slightly from the rate at your local jeweller or bank.",
+                    "ریٹ ہر صبح پاکستانی وقت کے مطابق خودکار اپ ڈیٹ ہوتے ہیں۔ چونکہ یہ حسابی تخمینے ہیں، اس لیے آپ کے مقامی جیولر یا بینک کے ریٹ سے معمولی فرق ہو سکتا ہے۔")]),
+                (t("Get in touch", "رابطہ کریں"),
+                 [t(f"Questions, corrections or suggestions are welcome at {email_link}.",
+                    f"سوالات، تصحیح یا تجاویز کے لیے {email_link} پر رابطہ کریں۔")]),
+            ]),
+        "contact": (
+            t(f"Contact {NAME}", f"{NAME} سے رابطہ"),
+            t("Questions about a rate, a correction, or a suggestion for a new page? Write to us.",
+              "کسی ریٹ کے بارے میں سوال، تصحیح، یا نئے صفحے کی تجویز ہو تو ہمیں لکھیں۔"),
+            t("Say hello", "رابطہ کریں"),
+            [
+                (t("Email us", "ای میل کریں"),
+                 [t(f"The fastest way to reach us is email: {email_link}. We read every message and usually reply within a few days.",
+                    f"ہم تک پہنچنے کا تیز ترین طریقہ ای میل ہے: {email_link}۔ ہم ہر پیغام پڑھتے ہیں اور عموماً چند دنوں میں جواب دیتے ہیں۔"),
+                  t("Please note that the rates on this site are estimates worked out from international prices. We cannot confirm the exact price a jeweller, bank or money changer will offer you, and we do not buy or sell gold, currency or fuel.",
+                    "نوٹ فرمائیں کہ اس سائٹ کے ریٹ عالمی قیمتوں سے نکالے گئے تخمینے ہیں۔ ہم کسی جیولر، بینک یا منی چینجر کی حتمی قیمت کی تصدیق نہیں کر سکتے، اور ہم سونا، کرنسی یا ایندھن خریدتے بیچتے نہیں ہیں۔")]),
+            ] + ([(t("Follow Marketnest", "مارکیٹ نیسٹ کو فالو کریں"),
+                   [t("Daily rate updates and new pages are shared on our social accounts:",
+                       "روزانہ ریٹ اپ ڈیٹ اور نئے صفحے ہمارے سوشل اکاؤنٹس پر شیئر ہوتے ہیں:") + social_html])]
+                 if social else [])),
+        "privacy": (
+            t("Privacy Policy", "پرائیویسی پالیسی"),
+            t(f"How {NAME} handles your information when you visit this website.",
+              f"جب آپ اس ویب سائٹ پر آتے ہیں تو {NAME} آپ کی معلومات کو کیسے سنبھالتا ہے۔"),
+            t("Your data", "آپ کا ڈیٹا"),
+            [
+                (t("What we collect", "ہم کیا جمع کرتے ہیں"),
+                 [t("Marketnest does not ask you to create an account and does not collect your name, phone number or payment details. If you email us, we keep your email address and message only so we can reply.",
+                    "مارکیٹ نیسٹ آپ سے اکاؤنٹ بنانے کو نہیں کہتا اور آپ کا نام، فون نمبر یا ادائیگی کی تفصیلات جمع نہیں کرتا۔ اگر آپ ہمیں ای میل کریں تو ہم آپ کا ای میل ایڈریس اور پیغام صرف جواب دینے کے لیے رکھتے ہیں۔")]),
+                (t("Cookies, analytics and advertising", "کوکیز، اینالیٹکس اور اشتہارات"),
+                 [t("This site may use cookies and similar technologies for basic analytics (for example, counting visits and seeing which pages are popular) and, in future, to show advertising through services such as Google AdSense. Advertising partners may use cookies to show ads based on your visits to this and other websites. You can block or delete cookies in your browser settings; the rates pages will still work.",
+                    "یہ سائٹ بنیادی اینالیٹکس (مثلاً وزٹ گننا اور مقبول صفحے دیکھنا) کے لیے اور مستقبل میں Google AdSense جیسی سروسز کے ذریعے اشتہارات دکھانے کے لیے کوکیز اور اسی طرح کی ٹیکنالوجی استعمال کر سکتی ہے۔ اشتہاری شراکت دار اس اور دیگر ویب سائٹس پر آپ کے وزٹ کی بنیاد پر اشتہار دکھانے کے لیے کوکیز استعمال کر سکتے ہیں۔ آپ براؤزر کی سیٹنگز میں کوکیز بلاک یا حذف کر سکتے ہیں؛ ریٹ کے صفحے پھر بھی کام کریں گے۔"),
+                  t("Fonts are loaded from Google Fonts, which means your browser contacts Google's servers when a page opens.",
+                    "فونٹ Google Fonts سے لوڈ ہوتے ہیں، یعنی صفحہ کھلنے پر آپ کا براؤزر گوگل کے سرورز سے رابطہ کرتا ہے۔")]),
+                (t("Links to other sites", "دیگر سائٹس کے لنک"),
+                 [t("Pages link to data sources and social accounts outside Marketnest. Their privacy practices are their own; please read their policies.",
+                    "صفحات میں مارکیٹ نیسٹ سے باہر ڈیٹا ذرائع اور سوشل اکاؤنٹس کے لنک ہیں۔ ان کی پرائیویسی پالیسیاں ان کی اپنی ہیں؛ براہ کرم وہ پڑھ لیں۔")]),
+                (t("Contact", "رابطہ"),
+                 [t(f"Questions about this policy: {email_link}.",
+                    f"اس پالیسی کے بارے میں سوالات: {email_link}۔")]),
+            ]),
+        "disclaimer": (
+            t("Disclaimer & Terms of Use", "ڈس کلیمر اور شرائط استعمال"),
+            t("Please read this before using the rates on this website.",
+              "اس ویب سائٹ کے ریٹ استعمال کرنے سے پہلے یہ ضرور پڑھیں۔"),
+            t("Please note", "نوٹ فرمائیں"),
+            [
+                (t("Rates are estimates", "ریٹ تخمینے ہیں"),
+                 [t("Gold, silver and currency rates on Marketnest are estimates calculated from international spot prices and reference exchange rates, adjusted for the local market. Petrol and diesel prices are the notified prices as reported. All figures can change during the day and may differ from the price offered by a jeweller, bank, money changer or petrol pump.",
+                    "مارکیٹ نیسٹ پر سونے، چاندی اور کرنسی کے ریٹ عالمی اسپاٹ قیمتوں اور ریفرنس کرنسی ریٹ سے نکالے گئے تخمینے ہیں، مقامی مارکیٹ کے مطابق ایڈجسٹ شدہ۔ پیٹرول اور ڈیزل کی قیمتیں رپورٹ شدہ سرکاری قیمتیں ہیں۔ تمام اعداد دن کے دوران بدل سکتے ہیں اور جیولر، بینک، منی چینجر یا پیٹرول پمپ کی قیمت سے مختلف ہو سکتے ہیں۔")]),
+                (t("Not financial advice", "مالی مشورہ نہیں"),
+                 [t("Nothing on this website is financial, investment or trading advice, and nothing here is an offer to buy or sell gold, silver, currency or fuel. Decisions to buy, sell or invest are yours alone; consider speaking to a qualified adviser first.",
+                    "اس ویب سائٹ پر کچھ بھی مالی، سرمایہ کاری یا تجارتی مشورہ نہیں، اور نہ ہی یہاں سونا، چاندی، کرنسی یا ایندھن خریدنے بیچنے کی کوئی پیشکش ہے۔ خریدنے، بیچنے یا سرمایہ کاری کے فیصلے آپ کے اپنے ہیں؛ پہلے کسی مستند مشیر سے بات کرنے پر غور کریں۔")]),
+                (t("Check before you deal", "معاملے سے پہلے تصدیق کریں"),
+                 [t("Always confirm the final price, making charges, taxes and purity with your jeweller before buying or selling gold or silver, and confirm exchange rates with your bank or money changer before converting currency.",
+                    "سونا یا چاندی خریدنے بیچنے سے پہلے حتمی قیمت، میکنگ چارجز، ٹیکس اور خالص پن اپنے جیولر سے ضرور تصدیق کریں، اور کرنسی تبدیل کرنے سے پہلے بینک یا منی چینجر سے ریٹ کنفرم کریں۔"),
+                  t("We work to keep the numbers accurate and current, but we cannot guarantee they are free of errors or delays, and we are not responsible for any loss arising from using them.",
+                    "ہم اعداد کو درست اور تازہ رکھنے کی کوشش کرتے ہیں، مگر غلطی یا تاخیر سے پاک ہونے کی ضمانت نہیں دے سکتے، اور ان کے استعمال سے ہونے والے کسی نقصان کے ذمہ دار نہیں ہیں۔")]),
+                (t("Contact", "رابطہ"),
+                 [t(f"If you spot a wrong figure, please tell us at {email_link} so we can fix it.",
+                    f"اگر کوئی غلط عدد نظر آئے تو {email_link} پر بتائیں تاکہ ہم اسے درست کر سکیں۔")]),
+            ]),
+    }
+    title, lead, card_big, sections = pages[key]
+    desc = lead
+    body_sections = "".join(
+        f'<h2 style="margin-top:40px">{e(h2)}</h2>' + "".join(f'<p class="sub">{p}</p>' for p in paras)
+        for h2, paras in sections)
+    body = f"""<main><section><div class="wrap" style="max-width:860px">
+<div class="eyebrow">{e(NAME)}</div>
+{body_sections}
+</div></section>
+{adslot()}
+</main>"""
+    return (head(f"{title} | {NAME}", desc, key)
+            + hero_simple(key, title, lead, NAME, card_big,
+                          t(f"Updated {date_label()}", f"اپ ڈیٹ {date_label()}"),
+                          crumbs([(t("Home", "ہوم"), url_of("home")), (title, None)]))
+            + body + footer())
+
+
 # ---------- write ----------
 def write(path, text):
     full = os.path.join(OUT, path)
@@ -1045,13 +1174,16 @@ for LANG in ("en", "ur"):
     write(page_path("currency", LANG), currency_page())
     for cur in CURRENCIES:
         write(page_path("cur:" + cur[0], LANG), currency_detail(cur))
+    for key in TRUST_PAGES:
+        write(page_path(key, LANG), trust_page(key))
 
 keys = (["home"] + [c[0] for c in CITIES] + ["country:" + c[0] for c in COUNTRIES]
-        + ["silver", "petrol", "currency"] + ["cur:" + c[0] for c in CURRENCIES])
+        + ["silver", "petrol", "currency"] + ["cur:" + c[0] for c in CURRENCIES]
+        + list(TRUST_PAGES))
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
 for lang in ("en", "ur"):
     for k in keys:
-        pr = "1.0" if (k == "home" and lang == "en") else ("0.9" if k == "home" else "0.8")
+        pr = "1.0" if (k == "home" and lang == "en") else ("0.9" if k == "home" else ("0.5" if k in TRUST_PAGES else "0.8"))
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}/{page_path(k, l)}"/>' for l in ("en", "ur"))
         sm.append(f"<url><loc>{URL}/{page_path(k, lang)}</loc>{alts}<lastmod>{CFG['date_iso']}</lastmod><changefreq>daily</changefreq><priority>{pr}</priority></url>")
 sm.append("</urlset>")

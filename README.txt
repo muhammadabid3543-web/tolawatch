@@ -55,3 +55,10 @@ V2 EXPANSION (21 Dec 2026)
 - Currency pages: index + USD, GBP, EUR, AED, SAR, INR, CAD, AUD, CNY, QAR, KWD, BDT to PKR.
 - update_rates.py now also stores spot_usd_oz, silver_usd_oz and fx{} in rates.json.
 - Total: 100 pages (50 English + 50 Urdu).
+
+TRUST PAGES (21 Dec 2026)
+- About, Contact, Privacy Policy and Disclaimer pages, English + Urdu, linked in every footer.
+- Contact email is rates.json "contact_email". Social links live in rates.json "social"
+  (facebook, youtube, instagram, tiktok, pinterest): paste a profile URL to make that link
+  appear on the Contact page and in the footer; empty strings render nothing.
+- Total: 108 pages (54 English + 54 Urdu).
