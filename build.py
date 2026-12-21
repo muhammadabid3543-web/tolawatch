@@ -217,6 +217,11 @@ def date_label():
     return CFG["date_label"]
 
 
+def updated_label():
+    tm = CFG.get("updated_time_label", "")
+    return f"{date_label()} · {tm}" if tm else date_label()
+
+
 def prev_label():
     lab = CFG["prev_label"]
     if LANG == "ur":
@@ -439,6 +444,13 @@ def head(title, desc, key, jsonld=None):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{canon}">
 <meta property="og:locale" content="{t('en_US', 'ur_PK')}">
+<meta property="og:image" content="{URL}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{URL}/og.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
 <meta name="theme-color" content="#15130E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -485,7 +497,7 @@ def hero(key, h1, urdu_line, lead, crumbs_html=""):
 {crumbs_html}
 <div class="herogrid">
 <div class="col">
-<div class="pill"><i></i>{e(pill)} · {e(date_label())}</div>
+<div class="pill"><i></i>{e(pill)} · {e(updated_label())}</div>
 <h1>{e(h1)}</h1>
 {ur_p}
 <p class="lead">{e(lead)}</p>
@@ -633,6 +645,43 @@ def footer():
 """
 
 
+
+def history_section():
+    hist = CFG.get("history") or []
+    rows_data = []
+    seen = set()
+    for h in hist:
+        if h.get("date_iso") and h.get("tola_24k") and h["date_iso"] not in seen:
+            seen.add(h["date_iso"]); rows_data.append(h)
+    if CFG.get("date_iso") not in seen:
+        rows_data.append({"date_iso": CFG["date_iso"], "tola_24k": CFG["tola_24k"]})
+    rows_data = sorted(rows_data, key=lambda x: x["date_iso"])[-30:]
+    if len(rows_data) < 2:
+        return ""
+    rows = ""
+    prev = None
+    for h in reversed(rows_data):
+        idx = rows_data.index(h)
+        before = rows_data[idx-1]["tola_24k"] if idx > 0 else None
+        if before:
+            d = h["tola_24k"] - before
+            chg = (f"+Rs {fmt(d)}" if d > 0 else (f"-Rs {fmt(-d)}" if d < 0 else "Rs 0"))
+        else:
+            chg = "—"
+        try:
+            dt = datetime.strptime(h["date_iso"], "%Y-%m-%d")
+            lab = f"{dt.day} {MONTHS_UR[dt.month-1]} {dt.year}" if LANG == "ur" else f"{dt.day} {dt.strftime('%b %Y')}"
+        except Exception:
+            lab = h["date_iso"]
+        rows += f"<tr><td>{e(lab)}</td><td>Rs {fmt(h['tola_24k'])}</td><td>{chg}</td></tr>"
+    return f"""<section id="history"><div class="wrap">
+<div class="eyebrow">{t('Price history', 'قیمت کا ریکارڈ')}</div>
+<h2>{t('Gold rate history in Pakistan (24K per tola)', 'پاکستان میں سونے کے ریٹ کا ریکارڈ (24 قیراط فی تولہ)')}</h2>
+<p class="sub">{t('Daily reference rate recorded by Marketnest. The table grows every day.', 'مارکیٹ نیسٹ کا ریکارڈ کردہ روزانہ ریفرنس ریٹ۔ یہ جدول ہر روز بڑھتا ہے۔')}</p>
+<div class="tblwrap"><table><thead><tr><th>{t('Date', 'تاریخ')}</th><th>{t('24K per tola', '24 قیراط فی تولہ')}</th><th>{t('Change', 'تبدیلی')}</th></tr></thead><tbody>{rows}</tbody></table></div>
+</div></section>"""
+
+
 # ---------- pages ----------
 def home():
     t24, t22, g10 = money(R[24]["tola"]), money(R[22]["tola"]), money(R[24]["g10"])
@@ -651,8 +700,8 @@ def home():
          t("The benchmark covers the metal only. Shops add making charges, wastage and their margin, and these vary from one jeweller to another. Ask for an itemised bill.",
            "بینچ مارک ریٹ صرف سونے کا ہوتا ہے۔ دکاندار اس پر میکنگ چارجز، ضیاع (ویسٹیج) اور اپنا منافع لگاتے ہیں، جو ہر جیولر کے ہاں مختلف ہوتے ہیں۔ تفصیلی بل ضرور مانگیں۔")),
         (t("How often is this page updated?", "یہ صفحہ کتنی بار اپ ڈیٹ ہوتا ہے؟"),
-         t("Rates are refreshed automatically every day. The date at the top of the page always shows the last update.",
-           "ریٹ ہر روز خودکار طور پر اپ ڈیٹ ہوتا ہے۔ صفحے کے اوپر لکھی تاریخ آخری اپ ڈیٹ بتاتی ہے۔")),
+         t("Rates are refreshed automatically several times a day. The date and time at the top of the page always show the last update.",
+           "ریٹ دن میں کئی بار خودکار طور پر اپ ڈیٹ ہوتا ہے۔ صفحے کے اوپر لکھی تاریخ اور وقت آخری اپ ڈیٹ بتاتے ہیں۔")),
     ]
     p24, p22 = f"Rs {fmt(R[24]['tola'])}", f"Rs {fmt(R[22]['tola'])}"
     title = t(f"Gold Rate in Pakistan Today ({dl}) – 24K & 22K per Tola | {NAME}",
@@ -663,7 +712,7 @@ def home():
             + hero("home", t("Gold Rate in Pakistan Today", "پاکستان میں آج سونے کا ریٹ"), "آج کا سونے کا ریٹ — فی تولہ" if LANG == "en" else "",
                    t("Daily reference prices for 24K, 22K, 21K, 20K and 18K gold per tola, 10 grams and gram, plus a free calculator for your own weight.",
                      "24، 22، 21، 20 اور 18 قیراط سونے کی فی تولہ، فی 10 گرام اور فی گرام روزانہ قیمتیں، اور اپنے وزن کا حساب لگانے کے لیے مفت کیلکولیٹر۔"))
-            + "<main>" + rates_table("Pakistan", "پاکستان") + calculator() + cities_section() + more_rates_section() + factors() + adslot() + faq(faqs) + "</main>" + footer())
+            + "<main>" + rates_table("Pakistan", "پاکستان") + calculator() + cities_section() + more_rates_section() + history_section() + factors() + adslot() + faq(faqs) + "</main>" + footer())
 
 
 def city_page(slug, en, ur, note_en, note_ur):
@@ -1161,6 +1210,10 @@ if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 os.makedirs(OUT)
 write("styles.css", CSS.strip() + "\n")
+for _src, _dst in (("og.png", "og.png"), ("profile.png", "favicon.png")):
+    _p = os.path.join(HERE, _src)
+    if os.path.exists(_p):
+        shutil.copyfile(_p, os.path.join(OUT, _dst))
 write("app.js", JS.strip() + "\n")
 
 for LANG in ("en", "ur"):

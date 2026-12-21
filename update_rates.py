@@ -84,6 +84,10 @@ def main(argv):
             cfg["prev_label"] = "yesterday"
         cfg["prev_tola_24k"] = old
 
+    cfg["updated_time_label"] = pkt.strftime("%I:%M %p PKT").lstrip("0")
+    hist = [h for h in cfg.get("history", []) if h.get("date_iso") != iso]
+    hist.append({"date_iso": iso, "tola_24k": new})
+    cfg["history"] = sorted(hist, key=lambda h: h["date_iso"])[-60:]
     cfg["tola_24k"] = new
     cfg["date_iso"] = iso
     cfg["date_label"] = f"{pkt.day} {pkt.strftime('%b %Y')}"
