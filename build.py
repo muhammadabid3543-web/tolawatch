@@ -1242,4 +1242,5 @@ for lang in ("en", "ur"):
 sm.append("</urlset>")
 write("sitemap.xml", "\n".join(sm) + "\n")
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n")
+write("404.html", """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found — Marketnest</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css"></head><body><main style="max-width:640px;margin:60px auto;padding:24px;text-align:center"><h1>404 — Page not found</h1><p>This page does not exist. Check today's gold, silver, petrol and currency rates on the homepage.</p><p><a href="/">Go to Marketnest homepage</a></p></main></body></html>\n""")
 print(f"Built {2 * len(keys)} pages ({len(keys)} English + {len(keys)} Urdu) into {OUT}")
