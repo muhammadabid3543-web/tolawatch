@@ -611,7 +611,7 @@ def faq(items):
     det = "".join(f'<details><summary><span>{e(q)}</span>{PLUS}</summary><p>{e(a)}</p></details>' for q, a in items)
     return f"""<section id="faq"><div class="faq">
 <div class="eyebrow">{t('FAQ', 'سوالات')}</div>
-<h2>{t('Gold rate questions, answered', 'سونے کے ریٹ کے بارے میں سوالات')}</h2>
+<h2>{t('Questions, answered', 'سوالات کے جوابات')}</h2>
 <div class="items">{det}</div>
 </div></section>"""
 
