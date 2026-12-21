@@ -434,7 +434,7 @@ def head(title, desc, key, jsonld=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0W5J77BTYJ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-0W5J77BTYJ');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-0W5J77BTYJ');(function(){{var l=function(){{var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0W5J77BTYJ';document.head.appendChild(s)}};if('requestIdleCallback' in window){{requestIdleCallback(l,{{timeout:3000}})}}else{{setTimeout(l,2000)}}}})();</script>
 <meta name="google-site-verification" content="us3ZVh2wpsgg7wSjWsv6lqMSGFXQXHYgoQlYcRmcPEk">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
@@ -454,8 +454,10 @@ def head(title, desc, key, jsonld=None):
 <link rel="apple-touch-icon" href="/favicon.png">
 <meta name="theme-color" content="#15130E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<style>{CSS}</style>
 {ld}
 </head>
 <body>
