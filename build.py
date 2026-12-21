@@ -390,6 +390,14 @@ html[lang=ur] .hero h1{line-height:1.4}
 html[lang=ur] h2{line-height:1.45}
 html[lang=ur] .lab,html[lang=ur] .eyebrow,html[lang=ur] thead th{font-size:15px}
 @media (prefers-reduced-motion:reduce){summary svg{transition:none}}
+.ticker{background:#0B0E11;color:#EAECEF;overflow:hidden;white-space:nowrap;border-bottom:1px solid #1E2329;font-size:13px}
+.ticker .track{display:inline-block;padding:8px 0;animation:tick 40s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker b{color:#F0B90B;margin:0 6px 0 18px}
+.ticker .up{color:#0ECB81}.ticker .down{color:#F6465D}
+@media (prefers-reduced-motion:reduce){.ticker .track{animation:none}}
+
 """
 
 JS = """
@@ -471,7 +479,8 @@ def nav(key):
     return f"""<nav class="nav" aria-label="{t('Main', 'مینو')}">
 <a class="brand" href="{home}"><span class="coin">Au</span><b>{e(NAME)}</b></a>
 <div class="links"><a href="{home}#rates">{t('Rates', 'ریٹ')}</a><a href="{home}#calculator">{t('Calculator', 'کیلکولیٹر')}</a><a href="{home}#cities">{t('Cities', 'شہر')}</a><a href="{url_of('silver')}">{t('Silver', 'چاندی')}</a><a href="{url_of('petrol')}">{t('Petrol', 'پیٹرول')}</a><a href="{url_of('currency')}">{t('Currency', 'کرنسی')}</a><a href="{home}#faq">{t('FAQ', 'سوالات')}</a><a class="lang" href="{url_of(key, other)}" hreflang="{other}" lang="{other}">{switch}</a></div>
-</nav>"""
+</nav>
+<div class="ticker" aria-label="Live rates"><div class="track" id="ticker-track">Live rates loading…</div></div>"""
 
 
 def change_pill():
@@ -643,6 +652,28 @@ def footer():
 <div class="links" style="margin-top:20px"><a href="{url_of('about')}">{t('About', 'ہمارے بارے میں')}</a><a href="{url_of('contact')}">{t('Contact', 'رابطہ')}</a><a href="{url_of('privacy')}">{t('Privacy Policy', 'پرائیویسی پالیسی')}</a><a href="{url_of('disclaimer')}">{t('Disclaimer', 'ڈس کلیمر')}</a>{social_footer}</div>
 <p class="legal">{e(legal)}{e(src)}{attrib}</p>
 </div></footer>
+<script>
+(function(){{var el=document.getElementById('ticker-track');if(!el)return;
+var TOLA=11.664,OZ=31.1035;
+function rs(n){{return 'Rs '+Math.round(n).toLocaleString('en-US')}}
+function usd(n){{return '$'+n.toLocaleString('en-US',{{maximumFractionDigits:n<10?4:2}})}}
+function load(){{Promise.all([
+fetch('https://open.er-api.com/v6/latest/USD').then(function(r){{return r.json()}}),
+fetch('https://api.gold-api.com/price/XAU').then(function(r){{return r.json()}}),
+fetch('https://api.gold-api.com/price/XAG').then(function(r){{return r.json()}}),
+fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,binancecoin,solana,ripple,dogecoin,cardano,tron').then(function(r){{return r.json()}})
+]).then(function(a){{var pkr=a[0].rates.PKR;
+var items='<b>GOLD 24K</b>'+rs(a[1].price/OZ*TOLA*pkr)+' /tola'
++'<b>SILVER</b>'+rs(a[2].price/OZ*TOLA*pkr)+' /tola'
++'<b>USD</b>'+rs(pkr);
+a[3].forEach(function(c){{var ch=c.price_change_percentage_24h||0;
+items+='<b>'+c.symbol.toUpperCase()+'</b>'+usd(c.current_price)+' <span class="'+(ch>=0?'up':'down')+'">'+(ch>=0?'+':'')+ch.toFixed(2)+'%</span>'}});
+el.innerHTML=items+items;
+}}).catch(function(){{}});}}
+function start(){{load();setInterval(load,30000);}}
+if('requestIdleCallback' in window){{requestIdleCallback(start,{{timeout:3000}})}}else{{setTimeout(start,1500)}}
+}})();
+</script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "11bc40203dd04deda429deef3e9ec238"}}'></script>
 </body>
 </html>
