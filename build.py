@@ -641,6 +641,7 @@ def footer():
 <div class="links" style="margin-top:20px"><a href="{url_of('about')}">{t('About', 'ہمارے بارے میں')}</a><a href="{url_of('contact')}">{t('Contact', 'رابطہ')}</a><a href="{url_of('privacy')}">{t('Privacy Policy', 'پرائیویسی پالیسی')}</a><a href="{url_of('disclaimer')}">{t('Disclaimer', 'ڈس کلیمر')}</a>{social_footer}</div>
 <p class="legal">{e(legal)}{e(src)}{attrib}</p>
 </div></footer>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "11bc40203dd04deda429deef3e9ec238"}}'></script>
 </body>
 </html>
 """
