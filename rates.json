@@ -1,11 +1,11 @@
 {
   "site_name": "Marketnest",
   "site_url": "https://marketnestpk.pages.dev",
-  "tola_24k": 382600,
-  "date_label": "21 Dec 2026",
-  "date_iso": "2026-12-21",
-  "prev_tola_24k": 387336,
-  "prev_label": "19 Dec",
+  "tola_24k": 382700,
+  "date_label": "22 Dec 2026",
+  "date_iso": "2026-12-22",
+  "prev_tola_24k": 382600,
+  "prev_label": "21 Dec",
   "premium_pct": 1.66,
   "source": "international gold price and USD/PKR rate, adjusted to the local market",
   "source_ur": "عالمی سونے کی قیمت اور ڈالر/روپے کے ریٹ سے مقامی مارکیٹ کے مطابق ایڈجسٹ شدہ تخمینہ",
@@ -27,8 +27,8 @@
       "https://www.exchangerate-api.com"
     ]
   ],
-  "spot_usd_oz": 3626.88,
-  "silver_usd_oz": 42.262,
+  "spot_usd_oz": 3628.18,
+  "silver_usd_oz": 42.209,
   "fx": {
     "PKR": 276.700268,
     "GBP": 0.782327,
@@ -60,7 +60,11 @@
     {
       "date_iso": "2026-12-21",
       "tola_24k": 382600
+    },
+    {
+      "date_iso": "2026-12-22",
+      "tola_24k": 382700
     }
   ],
-  "updated_time_label": "7:33 PM PKT"
+  "updated_time_label": "4:39 AM PKT"
 }

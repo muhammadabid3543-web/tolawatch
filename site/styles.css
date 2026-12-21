@@ -97,3 +97,10 @@ html[lang=ur] .hero h1{line-height:1.4}
 html[lang=ur] h2{line-height:1.45}
 html[lang=ur] .lab,html[lang=ur] .eyebrow,html[lang=ur] thead th{font-size:15px}
 @media (prefers-reduced-motion:reduce){summary svg{transition:none}}
+.ticker{background:#0B0E11;color:#EAECEF;overflow:hidden;white-space:nowrap;border-bottom:1px solid #1E2329;font-size:13px}
+.ticker .track{display:inline-block;padding:8px 0;animation:tick 40s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker b{color:#F0B90B;margin:0 6px 0 18px}
+.ticker .up{color:#0ECB81}.ticker .down{color:#F6465D}
+@media (prefers-reduced-motion:reduce){.ticker .track{animation:none}}
