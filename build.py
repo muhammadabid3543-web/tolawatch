@@ -536,18 +536,19 @@ def rates_table(place_en, place_ur):
         top = ' class="top"' if k == 24 else ""
         tagtxt = t("pure", "خالص") if tag else ""
         small = f" <small>· {tagtxt}</small>" if tag else ""
-        rows.append(f'<tr{top}><th scope="row">{kname(k)}{small}</th><td>Rs {fmt(tt["tola"])}</td><td>Rs {fmt(tt["g10"])}</td><td>Rs {fmt(tt["g1"])}</td></tr>')
+        buy = tt["tola"] - 1000 * k / 24
+        rows.append(f'<tr{top}><th scope="row">{kname(k)}{small}</th><td>Rs {fmt(tt["tola"])}</td><td>Rs {fmt(buy)}</td><td>Rs {fmt(tt["g10"])}</td><td>Rs {fmt(tt["g1"])}</td></tr>')
     h2 = t(f"Gold price in {place_en} by karat", f"{place_ur} میں قیراط کے مطابق سونے کی قیمت")
     sub = t("All prices in Pakistani rupees. Lower karats are worked out pro rata from the 24K benchmark, so jeweller quotes can differ slightly.",
             "تمام قیمتیں پاکستانی روپوں میں ہیں۔ کم قیراط کی قیمتیں 24 قیراط کے ریٹ سے تناسب کے حساب سے نکالی گئی ہیں، اس لیے جیولر کے ریٹ میں معمولی فرق ہو سکتا ہے۔")
-    note = t(f"1 tola = 11.664 g. Source: {source_text()}. Indicative only.",
-             f"1 تولہ = 11.664 گرام۔ ماخذ: {source_text()}۔ صرف رہنمائی کے لیے۔")
+    note = t(f"1 tola = 11.664 g. Selling price is what you pay the dealer; buying price is what the dealer pays you for pure gold, about Rs 1,000 per tola less, before any deduction for jewellery. Source: {source_text()}. Indicative only.",
+             f"1 تولہ = 11.664 گرام۔ قیمت فروخت وہ ہے جو آپ ڈیلر کو دیں گے، قیمت خرید وہ ہے جو ڈیلر خالص سونے کے بدلے آپ کو دے گا، تقریباً 1,000 روپے فی تولہ کم، زیورات کی کٹوتی کے بغیر۔ ماخذ: {source_text()}۔ صرف رہنمائی کے لیے۔")
     return f"""<section id="rates"><div class="wrap">
 <div class="eyebrow">{t("Today's rates", 'آج کے ریٹ')}</div>
 <h2>{e(h2)}</h2>
 <p class="sub">{e(sub)}</p>
 <div class="tablebox"><table>
-<thead><tr><th scope="col">{t('Karat', 'قیراط')}</th><th scope="col">{t('Per tola', 'فی تولہ')}</th><th scope="col">{t('Per 10 g', 'فی 10 گرام')}</th><th scope="col">{t('Per gram', 'فی گرام')}</th></tr></thead>
+<thead><tr><th scope="col">{t('Karat', 'قیراط')}</th><th scope="col">{t('Selling price / tola', 'قیمت فروخت فی تولہ')}</th><th scope="col">{t('Buying price / tola', 'قیمت خرید فی تولہ')}</th><th scope="col">{t('Per 10 g', 'فی 10 گرام')}</th><th scope="col">{t('Per gram', 'فی گرام')}</th></tr></thead>
 <tbody>
 {chr(10).join(rows)}
 </tbody></table></div>
@@ -946,12 +947,12 @@ def silver_page():
     desc = t(f"Silver rate in Pakistan today: Rs {fmt(tola)} per tola, Rs {fmt(g10)} per 10 grams, Rs {fmt(per_g)} per gram. Chandi ka rate updated daily.",
              f"پاکستان میں آج چاندی کا ریٹ: Rs {fmt(tola)} فی تولہ، Rs {fmt(g10)} فی 10 گرام، Rs {fmt(per_g)} فی گرام۔")
     rows = "".join(
-        f'<tr{" class=top" if i == 0 else ""}><th scope="row">{e(lab)}</th><td>Rs {fmt(v)}</td></tr>'
-        for i, (lab, v) in enumerate([
-            (t("Per tola (11.664 g)", "فی تولہ (11.664 گرام)"), tola),
-            (t("Per 10 grams", "فی 10 گرام"), g10),
-            (t("Per gram", "فی گرام"), per_g),
-            (t("Per kilogram", "فی کلوگرام"), per_g * 1000),
+        f'<tr{" class=top" if i == 0 else ""}><th scope="row">{e(lab)}</th><td>Rs {fmt(v)}</td><td>Rs {fmt(v - 100 * g / TOLA_G)}</td></tr>'
+        for i, (lab, v, g) in enumerate([
+            (t("Per tola (11.664 g)", "فی تولہ (11.664 گرام)"), tola, TOLA_G),
+            (t("Per 10 grams", "فی 10 گرام"), g10, 10),
+            (t("Per gram", "فی گرام"), per_g, 1),
+            (t("Per kilogram", "فی کلوگرام"), per_g * 1000, 1000),
         ]))
     body = f"""<main>
 <section id="rates"><div class="wrap">
@@ -960,7 +961,7 @@ def silver_page():
 <p class="sub">{e(t('Estimated from the international silver price and the dollar-rupee rate, so jeweller quotes can differ. Making charges are not included.',
                      'عالمی چاندی کی قیمت اور ڈالر روپے کے ریٹ سے اندازاً حساب، اس لیے جیولر کے ریٹ میں فرق ہو سکتا ہے۔ میکنگ چارجز شامل نہیں۔'))}</p>
 <div class="tablebox"><table>
-<thead><tr><th scope="col">{t('Unit', 'اکائی')}</th><th scope="col">{t('Price', 'قیمت')}</th></tr></thead>
+<thead><tr><th scope="col">{t('Unit', 'اکائی')}</th><th scope="col">{t('Selling price', 'قیمت فروخت')}</th><th scope="col">{t('Buying price', 'قیمت خرید')}</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
 <p class="note">{e(t(f"International silver: ${SILVER_OZ:,.2f} per troy ounce. Indicative only.", f"عالمی چاندی: ${SILVER_OZ:,.2f} فی ٹرائے اونس۔ صرف رہنمائی کے لیے۔")) if SILVER_OZ else ""}</p>
 </div></section>
@@ -1037,7 +1038,7 @@ def currency_page():
         if v is None:
             continue
         rows.append(f'<tr><th scope="row"><a href="{url_of("cur:" + code)}">{code} · {t(en, ur)}</a></th>'
-                    f'<td>Rs {v:,.2f}</td><td>Rs {v*100:,.0f}</td></tr>')
+                    f'<td>Rs {v*0.995:,.2f}</td><td>Rs {v*1.005:,.2f}</td><td>Rs {v:,.2f}</td></tr>')
     usd = fx_pkr("USD") or 0
     faqs = [
         (t("What is the dollar rate in Pakistan today?", "آج پاکستان میں ڈالر کا ریٹ کیا ہے؟"),
@@ -1058,7 +1059,7 @@ def currency_page():
 <p class="sub">{e(t('Reference rates from international exchange data, updated daily. Bank and money-changer rates include a spread and can differ.',
                      'عالمی شرح مبادلہ سے ریفرنس ریٹ، روزانہ اپ ڈیٹ۔ بینک اور منی چینجر کے ریٹ میں مارجن شامل ہوتا ہے اور مختلف ہو سکتے ہیں۔'))}</p>
 <div class="tablebox"><table>
-<thead><tr><th scope="col">{t('Currency', 'کرنسی')}</th><th scope="col">{t('1 unit', '1 یونٹ')}</th><th scope="col">{t('100 units', '100 یونٹ')}</th></tr></thead>
+<thead><tr><th scope="col">{t('Currency', 'کرنسی')}</th><th scope="col">{t('Buying price', 'قیمت خرید')}</th><th scope="col">{t('Selling price', 'قیمت فروخت')}</th><th scope="col">{t('Reference rate', 'ریفرنس ریٹ')}</th></tr></thead>
 <tbody>{chr(10).join(rows)}</tbody></table></div>
 </div></section>
 {adslot()}
