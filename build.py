@@ -529,6 +529,17 @@ def hero(key, h1, urdu_line, lead, crumbs_html=""):
 </div></header>"""
 
 
+def page_image(name, alt_en, alt_ur):
+    return (f'<section style="padding-top:0"><div class="wrap">'
+            f'<img src="/img/{name}.png" alt="{e(t(alt_en, alt_ur))}" width="1200" height="630" loading="lazy" '
+            f'style="width:100%;height:auto;border-radius:16px;display:block"></div></section>')
+
+def guide_section(title_en, title_ur, paras):
+    ps = "".join(f"<p>{e(t(en, ur))}</p>" for en, ur in paras)
+    return (f'<section><div class="wrap"><div class="eyebrow">{t("Guide", "رہنمائی")}</div>'
+            f'<h2>{e(t(title_en, title_ur))}</h2><div class="prose">{ps}</div></div></section>')
+
+
 def rates_table(place_en, place_ur):
     rows = []
     for k, tag in KARATS:
@@ -748,7 +759,7 @@ def home():
             + hero("home", t("Gold Rate in Pakistan Today", "پاکستان میں آج سونے کا ریٹ"), "آج کا سونے کا ریٹ — فی تولہ" if LANG == "en" else "",
                    t("Daily reference prices for 24K, 22K, 21K, 20K and 18K gold per tola, 10 grams and gram, plus a free calculator for your own weight.",
                      "24، 22، 21، 20 اور 18 قیراط سونے کی فی تولہ، فی 10 گرام اور فی گرام روزانہ قیمتیں، اور اپنے وزن کا حساب لگانے کے لیے مفت کیلکولیٹر۔"))
-            + "<main>" + rates_table("Pakistan", "پاکستان") + calculator() + cities_section() + more_rates_section() + history_section() + factors() + adslot() + faq(faqs) + "</main>" + footer())
+            + "<main>" + rates_table("Pakistan", "پاکستان") + page_image("gold", "Gold rate in Pakistan today per tola 24K and 22K", "پاکستان میں آج سونے کا ریٹ فی تولہ 24 اور 22 قیراط") + calculator() + cities_section() + more_rates_section() + history_section() + factors() + adslot() + faq(faqs) + "</main>" + footer())
 
 
 def city_page(slug, en, ur, note_en, note_ur):
@@ -965,6 +976,13 @@ def silver_page():
 <tbody>{rows}</tbody></table></div>
 <p class="note">{e(t(f"International silver: ${SILVER_OZ:,.2f} per troy ounce. Indicative only.", f"عالمی چاندی: ${SILVER_OZ:,.2f} فی ٹرائے اونس۔ صرف رہنمائی کے لیے۔")) if SILVER_OZ else ""}</p>
 </div></section>
+{page_image("silver", "Silver rate in Pakistan today per tola", "پاکستان میں آج چاندی کا ریٹ فی تولہ")}
+{guide_section("Buying and selling silver in Pakistan", "پاکستان میں چاندی کی خرید و فروخت", [
+    ("Silver is quoted per tola in the sarafa bazaar, just like gold. The selling price is what you pay the dealer; the buying price, about Rs 100 per tola lower, is what the dealer pays you back for pure silver. Jewellery and utensils also carry making charges, which you do not get back when you sell.",
+     "صرافہ بازار میں چاندی بھی سونے کی طرح فی تولہ بکتی ہے۔ قیمت فروخت وہ ہے جو آپ ڈیلر کو دیتے ہیں، قیمت خرید تقریباً 100 روپے فی تولہ کم وہ ہے جو ڈیلر خالص چاندی کے بدلے آپ کو واپس دیتا ہے۔ زیورات اور برتنوں پر بنوائی بھی لگتی ہے جو بیچتے وقت واپس نہیں ملتی۔"),
+    ("For investment, pure silver bars and coins keep the gap between buying and selling smallest. Always check the weight on a digital scale, ask the purity, and take a written receipt showing weight, rate and making charges before you pay.",
+     "سرمایہ کاری کے لیے خالص چاندی کی سلاخیں اور سکے بہتر ہیں کیونکہ خرید و فروخت کا فرق کم رہتا ہے۔ وزن ڈیجیٹل ترازو پر دیکھیں، خالص پن پوچھیں اور ادائیگی سے پہلے وزن، ریٹ اور بنوائی لکھی ہوئی رسید ضرور لیں۔"),
+])}
 {adslot()}
 {faq(faqs)}
 </main>"""
@@ -1017,6 +1035,13 @@ def petrol_page():
 <tbody>{rows}</tbody></table></div>
 <p class="note">{e(t(f"Effective: {eff}. Source: {PETROL.get('source', 'OGRA notification')}.", f"نافذ: {eff}۔ ماخذ: {PETROL.get('source_ur', PETROL.get('source', 'اوگرا نوٹیفکیشن'))}۔"))}</p>
 </div></section>
+{page_image("petrol", "Petrol price in Pakistan today per litre", "پاکستان میں آج پیٹرول کی قیمت فی لیٹر")}
+{guide_section("How petrol and diesel prices are set in Pakistan", "پاکستان میں پیٹرول اور ڈیزل کی قیمت کیسے طے ہوتی ہے", [
+    ("OGRA works out the price from international oil prices, the dollar-rupee rate, import costs, dealer and oil-company margins, and government taxes and levies. The government then notifies one national ceiling price, usually revised every fortnight.",
+     "اوگرا قیمت کا حساب عالمی تیل کی قیمت، ڈالر روپے کے ریٹ، درآمدی لاگت، ڈیلر اور آئل کمپنی کے منافع اور حکومتی ٹیکس و لیوی سے لگاتا ہے۔ پھر حکومت ایک قومی زیادہ سے زیادہ قیمت کا اعلان کرتی ہے، عموماً ہر پندرہ دن بعد تبدیلی ہوتی ہے۔"),
+    ("Because the notified price is a ceiling, a pump may charge slightly less but never more, apart from small freight adjustments in far-off areas. If a pump charges above the notified rate, you can complain to OGRA or the district administration with the receipt.",
+     "سرکاری قیمت زیادہ سے زیادہ حد ہے، اس لیے پمپ اس سے کم لے سکتا ہے مگر زیادہ نہیں، دور دراز علاقوں میں معمولی کرایہ ایڈجسٹمنٹ کے سوا۔ اگر کوئی پمپ سرکاری ریٹ سے زیادہ لے تو رسید کے ساتھ اوگرا یا ضلعی انتظامیہ کو شکایت کر سکتے ہیں۔"),
+])}
 {adslot()}
 {faq(faqs)}
 </main>"""
@@ -1062,6 +1087,13 @@ def currency_page():
 <thead><tr><th scope="col">{t('Currency', 'کرنسی')}</th><th scope="col">{t('Buying price', 'قیمت خرید')}</th><th scope="col">{t('Selling price', 'قیمت فروخت')}</th><th scope="col">{t('Reference rate', 'ریفرنس ریٹ')}</th></tr></thead>
 <tbody>{chr(10).join(rows)}</tbody></table></div>
 </div></section>
+{page_image("currency", "Currency rates in Pakistan today dollar pound euro", "پاکستان میں آج کرنسی ریٹ ڈالر پاؤنڈ یورو")}
+{guide_section("Buying and selling foreign currency in Pakistan", "پاکستان میں غیر ملکی کرنسی کی خرید و فروخت", [
+    ("The buying price is what a money changer pays you for your dollars, pounds or dirhams; the selling price is what you pay to buy them. The gap between the two is the changer's margin, so the reference rate on this page always sits between them.",
+     "قیمت خرید وہ ہے جو منی چینجر آپ کے ڈالر، پاؤنڈ یا درہم کے بدلے آپ کو دیتا ہے، قیمت فروخت وہ ہے جو آپ خریدتے وقت دیتے ہیں۔ دونوں کا فرق منی چینجر کا منافع ہے، اس لیے اس صفحے کا ریفرنس ریٹ ہمیشہ ان کے درمیان ہوتا ہے۔"),
+    ("Compare two or three licensed money changers before a large exchange, count the notes at the counter, and keep the receipt. Rates move during the day with the interbank market, so a morning quote may not hold by evening.",
+     "بڑی تبدیلی سے پہلے دو تین لائسنس یافتہ منی چینجروں کا ریٹ ملائیں، نوٹ کاؤنٹر پر گنیں اور رسید سنبھالیں۔ ریٹ دن بھر انٹر بینک مارکیٹ کے ساتھ بدلتا ہے، اس لیے صبح کا ریٹ شام تک برقرار نہیں رہ سکتا۔"),
+])}
 {adslot()}
 {faq(faqs)}
 </main>"""
@@ -1246,9 +1278,10 @@ if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 os.makedirs(OUT)
 write("styles.css", CSS.strip() + "\n")
-for _src, _dst in (("og.png", "og.png"), ("profile.png", "favicon.png")):
+for _src, _dst in (("og.png", "og.png"), ("profile.png", "favicon.png"), ("img/gold.png", "img/gold.png"), ("img/silver.png", "img/silver.png"), ("img/petrol.png", "img/petrol.png"), ("img/currency.png", "img/currency.png")):
     _p = os.path.join(HERE, _src)
     if os.path.exists(_p):
+        os.makedirs(os.path.dirname(os.path.join(OUT, _dst)) or OUT, exist_ok=True)
         shutil.copyfile(_p, os.path.join(OUT, _dst))
 write("app.js", JS.strip() + "\n")
 
