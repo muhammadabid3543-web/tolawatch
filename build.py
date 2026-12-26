@@ -285,8 +285,16 @@ def page_path(key, lang):
     return f"gold-rate-{key}.html" if lang == "en" else f"ur/sone-ka-rate-{key}.html"
 
 
+def public_path(key, lang):
+    """URL path as Cloudflare Pages serves it: .html files redirect (308)
+    to the extensionless path, so canonicals, hreflang, sitemap and
+    internal links must use the extensionless form."""
+    path = page_path(key, lang)
+    return path[:-5] if path.endswith(".html") else path
+
+
 def url_of(key, lang=None):
-    return "/" + page_path(key, lang or LANG)
+    return "/" + public_path(key, lang or LANG)
 
 
 # ---------- assets ----------
@@ -432,9 +440,9 @@ def kname(k):
 
 
 def head(title, desc, key, jsonld=None):
-    canon = f"{URL}/{page_path(key, LANG)}"
-    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{URL}/{page_path(key, l)}">' for l in ("en", "ur"))
-    alts += f'<link rel="alternate" hreflang="x-default" href="{URL}/{page_path(key, "en")}">'
+    canon = f"{URL}/{public_path(key, LANG)}"
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{URL}/{public_path(key, l)}">' for l in ("en", "ur"))
+    alts += f'<link rel="alternate" hreflang="x-default" href="{URL}/{public_path(key, "en")}">'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     d = ' dir="rtl"' if LANG == "ur" else ""
     return f"""<!doctype html>
@@ -1306,8 +1314,8 @@ sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitem
 for lang in ("en", "ur"):
     for k in keys:
         pr = "1.0" if (k == "home" and lang == "en") else ("0.9" if k == "home" else ("0.5" if k in TRUST_PAGES else "0.8"))
-        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}/{page_path(k, l)}"/>' for l in ("en", "ur"))
-        sm.append(f"<url><loc>{URL}/{page_path(k, lang)}</loc>{alts}<lastmod>{CFG['date_iso']}</lastmod><changefreq>daily</changefreq><priority>{pr}</priority></url>")
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{URL}/{public_path(k, l)}"/>' for l in ("en", "ur"))
+        sm.append(f"<url><loc>{URL}/{public_path(k, lang)}</loc>{alts}<lastmod>{CFG['date_iso']}</lastmod><changefreq>daily</changefreq><priority>{pr}</priority></url>")
 sm.append("</urlset>")
 write("sitemap.xml", "\n".join(sm) + "\n")
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n")
