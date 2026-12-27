@@ -737,6 +737,42 @@ def history_section():
 </div></section>"""
 
 
+def service_detail():
+    cards = [
+        (t("Gold rates", "سونے کے ریٹ"), t("24K, 22K, 21K, 20K and 18K prices per tola, 10 grams and gram, with buying and selling rates, city pages, a weight calculator and daily history. Useful before buying wedding jewellery, selling old gold, or checking the value of what you already own.", "24، 22، 21، 20 اور 18 قیراط کی قیمتیں فی تولہ، 10 گرام اور گرام، خرید و فروخت کے ریٹ، شہروں کے صفحے، وزن کیلکولیٹر اور روزانہ ریکارڈ کے ساتھ۔ شادی کے زیورات خریدنے، پرانا سونا بیچنے یا اپنی ملکیت کی قیمت جاننے سے پہلے مفید ہے۔"), "#rates", t("See gold rates", "سونے کے ریٹ دیکھیں")),
+        (t("Silver rates", "چاندی کے ریٹ"), t("Chandi ka rate per tola, 10 grams, gram and kilogram, estimated from the international silver price. A clear starting point for silver jewellery, utensils, coins and bars before you ask a dealer for the final quote.", "چاندی کا ریٹ فی تولہ، 10 گرام، گرام اور کلوگرام، عالمی چاندی کی قیمت سے اندازاً۔ چاندی کے زیورات، برتن، سکوں اور سلاخوں کے لیے ڈیلر سے حتمی قیمت پوچھنے سے پہلے واضح آغاز ہے۔"), url_of("silver"), t("See silver rate", "چاندی کا ریٹ دیکھیں")),
+        (t("Currency rates", "کرنسی کے ریٹ"), t("Dollar, pound, euro, dirham, riyal and other currencies in Pakistani rupees, with a separate page for each currency. Handy for families receiving remittances, travellers, students abroad and anyone comparing a bank or money-changer quote.", "ڈالر، پاؤنڈ، یورو، درہم، ریال اور دیگر کرنسیاں پاکستانی روپوں میں، ہر کرنسی کے الگ صفحے کے ساتھ۔ ترسیلات پانے والے خاندانوں، مسافروں، بیرون ملک طلبہ اور بینک یا منی چینجر کا ریٹ ملانے والوں کے لیے مفید ہے۔"), url_of("currency"), t("See currency rates", "کرنسی ریٹ دیکھیں")),
+    ]
+    card_html = "".join(f"<div><h3>{e(h)}</h3><p>{e(p)}</p><p><a href='{e(u)}'>{e(a)}</a></p></div>" for h, p, u, a in cards)
+    return f"""<section id='services'><div class='wrap'>
+<div class='eyebrow'>{t('What Marketnest does', 'مارکیٹ نیسٹ کیا کرتا ہے')}</div>
+<h2>{t('Gold, silver and currency rates for Pakistan, explained simply', 'پاکستان کے لیے سونے، چاندی اور کرنسی کے ریٹ، آسان الفاظ میں')}</h2>
+<div class='prose'><p>{e(t('Marketnest is a free daily reference for people in Pakistan who want to know the rate before they go to the bazaar. Whether you are in Karachi, Lahore, Islamabad or a smaller town, you can check the price per tola and per gram, compare karats, and work out the value of your own weight in tola, masha, ratti or grams.', 'مارکیٹ نیسٹ پاکستان کے لوگوں کے لیے مفت روزانہ ریفرنس ہے جو بازار جانے سے پہلے ریٹ جاننا چاہتے ہیں۔ آپ کراچی، لاہور، اسلام آباد یا کسی چھوٹے شہر میں ہوں، فی تولہ اور فی گرام قیمت دیکھ سکتے ہیں، قیراط کا موازنہ کر سکتے ہیں اور تولہ، ماشہ، رتی یا گرام میں اپنے وزن کی قیمت نکال سکتے ہیں۔'))}</p>
+<p>{e(t('These are reference estimates, not a shop bill. A jeweller adds making charges and wastage, and a bank or money changer adds its own margin, so the final price can differ. Use Marketnest to ask better questions, compare two or three quotes, and avoid accepting the first price without checking.', 'یہ ریفرنس تخمینے ہیں، دکان کا بل نہیں۔ جیولر میکنگ چارجز اور ضیاع لگاتا ہے اور بینک یا منی چینجر اپنا مارجن شامل کرتا ہے، اس لیے حتمی قیمت مختلف ہو سکتی ہے۔ مارکیٹ نیسٹ سے بہتر سوال پوچھیں، دو تین قیمتیں ملائیں اور پہلی قیمت بغیر جانچے قبول نہ کریں۔'))}</p></div>
+<div class='cards'>{card_html}</div>
+</div></section>"""
+def trust_section():
+    cards = [
+        (t("Sources are named", "ذرائع واضح ہیں"), t("Gold and silver are worked out from international prices and the dollar-rupee rate; currency pages use international exchange data, and petrol prices follow the notified OGRA figures. Source links are shown in the footer.", "سونا اور چاندی عالمی قیمتوں اور ڈالر روپے کے ریٹ سے نکالے جاتے ہیں؛ کرنسی کے صفحے عالمی شرح مبادلہ استعمال کرتے ہیں اور پیٹرول کی قیمتیں اوگرا کی سرکاری قیمتوں کے مطابق ہیں۔ ذرائع کے لنک فوٹر میں دیے گئے ہیں۔")),
+        (t("Date and time are shown", "تاریخ اور وقت درج ہے"), t("Every page shows when the rate was updated, and the homepage keeps a daily history table. If a figure looks old, you can see that at a glance instead of guessing.", "ہر صفحے پر اپ ڈیٹ کا وقت درج ہے اور ہوم پیج پر روزانہ ریکارڈ کا جدول بھی ہے۔ اگر کوئی عدد پرانا لگے تو اندازے کے بجائے فوراً معلوم ہو جاتا ہے۔")),
+        (t("Honest about limits", "حدود کے بارے میں واضح"), t("Marketnest does not buy or sell gold, silver or currency and does not give financial advice. Rates are estimates for guidance; always confirm purity, weight, making charges and the final price with the shop before you deal.", "مارکیٹ نیسٹ سونا، چاندی یا کرنسی خریدتا بیچتا نہیں اور مالی مشورہ نہیں دیتا۔ ریٹ رہنمائی کے لیے تخمینے ہیں؛ معاملے سے پہلے خالص پن، وزن، میکنگ چارجز اور حتمی قیمت دکان سے ضرور تصدیق کریں۔")),
+    ]
+    card_html = "".join(f"<div><h3>{e(h)}</h3><p>{e(p)}</p></div>" for h, p in cards)
+    return f"""<section id='why-marketnest' class='tint'><div class='wrap'>
+<div class='eyebrow'>{t('Why people can check us', 'آپ ہماری جانچ کیسے کر سکتے ہیں')}</div>
+<h2>{t('Built to be checked, not just believed', 'صرف ماننے کے لیے نہیں، جانچنے کے لیے بنایا گیا')}</h2>
+<p class='sub'>{e(t('No account is needed and the rates are free to read in English and Urdu. Read how the site works, or write to us if you spot a wrong figure.', 'اکاؤنٹ کی ضرورت نہیں اور ریٹ انگریزی اور اردو میں مفت پڑھے جا سکتے ہیں۔ سائٹ کے طریقہ کار کے بارے میں پڑھیں، یا غلط عدد نظر آئے تو ہمیں لکھیں۔'))}</p>
+<div class='cards'>{card_html}</div>
+<div class='chips'><a class='chip' href='{url_of('about')}'>{t('About Marketnest', 'مارکیٹ نیسٹ کے بارے میں')}</a><a class='chip' href='{url_of('disclaimer')}'>{t('Disclaimer', 'ڈس کلیمر')}</a><a class='chip' href='{url_of('contact')}'>{t('Contact us', 'رابطہ کریں')}</a></div>
+</div></section>"""
+def video_section():
+    yt = dict(social_links()).get('YouTube', 'https://www.youtube.com/@marketnestpk')
+    return f"""<section id='videos'><div class='wrap'>
+<div class='eyebrow'>{t('Watch', 'دیکھیں')}</div>
+<h2>{t('Marketnest on YouTube', 'یوٹیوب پر مارکیٹ نیسٹ')}</h2>
+<p class='sub'>{e(t('Short daily rate updates and simple explainers on gold, silver and currency are shared on the Marketnest YouTube channel. New videos will be linked here as they are published; until then, follow the channel so you do not miss an update.', 'سونے، چاندی اور کرنسی پر مختصر روزانہ اپ ڈیٹ اور آسان وضاحتیں مارکیٹ نیسٹ کے یوٹیوب چینل پر شیئر ہوتی ہیں۔ نئی ویڈیوز شائع ہونے پر یہاں لنک کی جائیں گی؛ تب تک چینل فالو کریں تاکہ کوئی اپ ڈیٹ نہ چھوٹے۔'))}</p>
+<div class='btns'><a class='btn gold' href='{e(yt)}' rel='noopener' target='_blank'>{t('Watch on YouTube', 'یوٹیوب پر دیکھیں')}</a></div>
+</div></section>"""
 # ---------- pages ----------
 def home():
     t24, t22, g10 = money(R[24]["tola"]), money(R[22]["tola"]), money(R[24]["g10"])
@@ -754,6 +790,10 @@ def home():
         (t("Why does my jeweller quote a higher price?", "میرا جیولر زیادہ قیمت کیوں بتاتا ہے؟"),
          t("The benchmark covers the metal only. Shops add making charges, wastage and their margin, and these vary from one jeweller to another. Ask for an itemised bill.",
            "بینچ مارک ریٹ صرف سونے کا ہوتا ہے۔ دکاندار اس پر میکنگ چارجز، ضیاع (ویسٹیج) اور اپنا منافع لگاتے ہیں، جو ہر جیولر کے ہاں مختلف ہوتے ہیں۔ تفصیلی بل ضرور مانگیں۔")),
+        (t("Where can I check silver and currency rates?", "چاندی اور کرنسی کے ریٹ کہاں دیکھ سکتا ہوں؟"),
+         t("Marketnest also publishes the silver rate per tola, 10 grams and gram, and currency rates such as the dollar, pound, euro, dirham and riyal in Pakistani rupees. Use the Silver and Currency links at the top of this page.", "مارکیٹ نیسٹ چاندی کا ریٹ فی تولہ، 10 گرام اور گرام بھی شائع کرتا ہے، اور ڈالر، پاؤنڈ، یورو، درہم اور ریال جیسی کرنسیوں کے ریٹ پاکستانی روپوں میں بھی۔ اس صفحے کے اوپر چاندی اور کرنسی کے لنک استعمال کریں۔")),
+        (t("Is the rate on this page the final shop price?", "کیا اس صفحے کا ریٹ دکان کی حتمی قیمت ہے؟"),
+         t("No. It is a reference estimate for the metal or currency itself. Jewellers add making charges and wastage, and banks and money changers add their margin, so always confirm the final price before you buy or sell.", "نہیں۔ یہ دھات یا کرنسی کا ریفرنس تخمینہ ہے۔ جیولر میکنگ چارجز اور ضیاع لگاتے ہیں اور بینک و منی چینجر اپنا مارجن شامل کرتے ہیں، اس لیے خرید و فروخت سے پہلے حتمی قیمت ضرور تصدیق کریں۔")),
         (t("How often is this page updated?", "یہ صفحہ کتنی بار اپ ڈیٹ ہوتا ہے؟"),
          t("Rates are refreshed automatically several times a day. The date and time at the top of the page always show the last update.",
            "ریٹ دن میں کئی بار خودکار طور پر اپ ڈیٹ ہوتا ہے۔ صفحے کے اوپر لکھی تاریخ اور وقت آخری اپ ڈیٹ بتاتے ہیں۔")),
@@ -767,7 +807,7 @@ def home():
             + hero("home", t("Gold Rate in Pakistan Today", "پاکستان میں آج سونے کا ریٹ"), "آج کا سونے کا ریٹ — فی تولہ" if LANG == "en" else "",
                    t("Daily reference prices for 24K, 22K, 21K, 20K and 18K gold per tola, 10 grams and gram, plus a free calculator for your own weight.",
                      "24، 22، 21، 20 اور 18 قیراط سونے کی فی تولہ، فی 10 گرام اور فی گرام روزانہ قیمتیں، اور اپنے وزن کا حساب لگانے کے لیے مفت کیلکولیٹر۔"))
-            + "<main>" + rates_table("Pakistan", "پاکستان") + page_image("gold", "Gold rate in Pakistan today per tola 24K and 22K", "پاکستان میں آج سونے کا ریٹ فی تولہ 24 اور 22 قیراط") + calculator() + cities_section() + more_rates_section() + history_section() + factors() + adslot() + faq(faqs) + "</main>" + footer())
+            + "<main>" + rates_table("Pakistan", "پاکستان") + page_image("gold", "Gold rate in Pakistan today per tola 24K and 22K", "پاکستان میں آج سونے کا ریٹ فی تولہ 24 اور 22 قیراط") + calculator() + cities_section() + more_rates_section() + history_section() + service_detail() + trust_section() + factors() + video_section() + adslot() + faq(faqs) + "</main>" + footer())
 
 
 def city_page(slug, en, ur, note_en, note_ur):
@@ -988,7 +1028,8 @@ def silver_page():
 {guide_section("Buying and selling silver in Pakistan", "پاکستان میں چاندی کی خرید و فروخت", [
     ("Silver is quoted per tola in the sarafa bazaar, just like gold. The selling price is what you pay the dealer; the buying price, about Rs 100 per tola lower, is what the dealer pays you back for pure silver. Jewellery and utensils also carry making charges, which you do not get back when you sell.",
      "صرافہ بازار میں چاندی بھی سونے کی طرح فی تولہ بکتی ہے۔ قیمت فروخت وہ ہے جو آپ ڈیلر کو دیتے ہیں، قیمت خرید تقریباً 100 روپے فی تولہ کم وہ ہے جو ڈیلر خالص چاندی کے بدلے آپ کو واپس دیتا ہے۔ زیورات اور برتنوں پر بنوائی بھی لگتی ہے جو بیچتے وقت واپس نہیں ملتی۔"),
-    ("For investment, pure silver bars and coins keep the gap between buying and selling smallest. Always check the weight on a digital scale, ask the purity, and take a written receipt showing weight, rate and making charges before you pay.",
+    ("Before you buy, decide whether you want silver to wear, to gift, or to hold as savings. Jewellery carries making charges that you may not recover on resale, while plain bars and coins stay closer to the metal rate. Ask for the weight, purity and buying-back price in writing on the bill.", "خریدنے سے پہلے طے کریں کہ چاندی پہننے، تحفے یا بچت کے لیے چاہیے۔ زیورات پر میکنگ چارجز لگتے ہیں جو دوبارہ بیچنے پر شاید واپس نہ ملیں، جبکہ سادہ سلاخیں اور سکے دھات کے ریٹ کے قریب رہتے ہیں۔ وزن، خالص پن اور واپس خریدنے کی قیمت بل پر لکھوا لیں۔"),
+        ("For investment, pure silver bars and coins keep the gap between buying and selling smallest. Always check the weight on a digital scale, ask the purity, and take a written receipt showing weight, rate and making charges before you pay.",
      "سرمایہ کاری کے لیے خالص چاندی کی سلاخیں اور سکے بہتر ہیں کیونکہ خرید و فروخت کا فرق کم رہتا ہے۔ وزن ڈیجیٹل ترازو پر دیکھیں، خالص پن پوچھیں اور ادائیگی سے پہلے وزن، ریٹ اور بنوائی لکھی ہوئی رسید ضرور لیں۔"),
 ])}
 {adslot()}
@@ -1099,7 +1140,8 @@ def currency_page():
 {guide_section("Buying and selling foreign currency in Pakistan", "پاکستان میں غیر ملکی کرنسی کی خرید و فروخت", [
     ("The buying price is what a money changer pays you for your dollars, pounds or dirhams; the selling price is what you pay to buy them. The gap between the two is the changer's margin, so the reference rate on this page always sits between them.",
      "قیمت خرید وہ ہے جو منی چینجر آپ کے ڈالر، پاؤنڈ یا درہم کے بدلے آپ کو دیتا ہے، قیمت فروخت وہ ہے جو آپ خریدتے وقت دیتے ہیں۔ دونوں کا فرق منی چینجر کا منافع ہے، اس لیے اس صفحے کا ریفرنس ریٹ ہمیشہ ان کے درمیان ہوتا ہے۔"),
-    ("Compare two or three licensed money changers before a large exchange, count the notes at the counter, and keep the receipt. Rates move during the day with the interbank market, so a morning quote may not hold by evening.",
+    ("If family abroad sends money home, the amount you receive depends on both the exchange rate and any transfer fee, so compare the total rupees received, not the headline rate alone. For travel or study abroad, keep some margin for the difference between the reference rate here and the rate your bank finally applies.", "اگر بیرون ملک سے گھر پیسے آتے ہیں تو ملنے والی رقم شرح مبادلہ اور منتقلی فیس دونوں پر منحصر ہے، اس لیے صرف اشتہاری ریٹ کے بجائے کل ملنے والے روپے ملائیں۔ سفر یا بیرون ملک تعلیم کے لیے یہاں کے ریفرنس ریٹ اور بینک کے حتمی ریٹ کے فرق کا کچھ مارجن رکھیں۔"),
+        ("Compare two or three licensed money changers before a large exchange, count the notes at the counter, and keep the receipt. Rates move during the day with the interbank market, so a morning quote may not hold by evening.",
      "بڑی تبدیلی سے پہلے دو تین لائسنس یافتہ منی چینجروں کا ریٹ ملائیں، نوٹ کاؤنٹر پر گنیں اور رسید سنبھالیں۔ ریٹ دن بھر انٹر بینک مارکیٹ کے ساتھ بدلتا ہے، اس لیے صبح کا ریٹ شام تک برقرار نہیں رہ سکتا۔"),
 ])}
 {adslot()}
