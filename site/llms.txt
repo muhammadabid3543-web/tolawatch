@@ -1,0 +1,25 @@
+# Marketnest
+
+> Marketnest publishes daily gold, silver and petrol prices and currency exchange rates for Pakistan, in English and Urdu, updated 2026-12-28.
+
+## Main pages
+- [Home](https://marketnestpk.pages.dev/): today's gold, silver, petrol and currency rates in Pakistan
+- [Gold rate in Karachi](https://marketnestpk.pages.dev/gold-rate-karachi): gold price per tola and per gram in Karachi
+- [Gold rate in Lahore](https://marketnestpk.pages.dev/gold-rate-lahore): gold price per tola and per gram in Lahore
+- [Gold rate in Islamabad](https://marketnestpk.pages.dev/gold-rate-islamabad): gold price per tola and per gram in Islamabad
+- [Silver rate in Pakistan](https://marketnestpk.pages.dev/silver-rate-in-pakistan): silver price per tola and per gram
+- [Petrol price in Pakistan](https://marketnestpk.pages.dev/petrol-price-in-pakistan): petrol and diesel prices per litre
+- [Currency rates in Pakistan](https://marketnestpk.pages.dev/currency-rates-in-pakistan): foreign currency exchange rates in PKR
+- [USD to PKR](https://marketnestpk.pages.dev/usd-to-pkr): US dollar to Pakistani rupee rate
+- [GBP to PKR](https://marketnestpk.pages.dev/gbp-to-pkr): British pound to Pakistani rupee rate
+- [EUR to PKR](https://marketnestpk.pages.dev/eur-to-pkr): euro to Pakistani rupee rate
+- [AED to PKR](https://marketnestpk.pages.dev/aed-to-pkr): UAE dirham to Pakistani rupee rate
+- [SAR to PKR](https://marketnestpk.pages.dev/sar-to-pkr): Saudi riyal to Pakistani rupee rate
+- [Urdu home](https://marketnestpk.pages.dev/ur/): Urdu version of the site
+
+## About
+- [About](https://marketnestpk.pages.dev/about)
+- [Contact](https://marketnestpk.pages.dev/contact)
+- [Privacy policy](https://marketnestpk.pages.dev/privacy-policy)
+- [Disclaimer](https://marketnestpk.pages.dev/disclaimer)
+- [Sitemap](https://marketnestpk.pages.dev/sitemap.xml): all pages in English and Urdu

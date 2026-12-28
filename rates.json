@@ -1,7 +1,7 @@
 {
   "site_name": "Marketnest",
   "site_url": "https://marketnestpk.pages.dev",
-  "tola_24k": 383300,
+  "tola_24k": 378800,
   "date_label": "28 Dec 2026",
   "date_iso": "2026-12-28",
   "prev_tola_24k": 383300,
@@ -27,21 +27,21 @@
       "https://www.exchangerate-api.com"
     ]
   ],
-  "spot_usd_oz": 3636.99,
-  "silver_usd_oz": 42.622,
+  "spot_usd_oz": 3591.49,
+  "silver_usd_oz": 41.734,
   "fx": {
-    "PKR": 276.44303,
-    "GBP": 0.782015,
-    "EUR": 0.934427,
-    "INR": 92.951312,
+    "PKR": 276.637937,
+    "GBP": 0.782006,
+    "EUR": 0.934731,
+    "INR": 92.997585,
     "AED": 3.6725,
     "SAR": 3.75,
-    "CAD": 1.434848,
-    "AUD": 1.533635,
-    "BDT": 124.934647,
-    "CNY": 6.690327,
+    "CAD": 1.434428,
+    "AUD": 1.536095,
+    "BDT": 125.192794,
+    "CNY": 6.685703,
     "QAR": 3.64,
-    "KWD": 0.311721,
+    "KWD": 0.311233,
     "USD": 1.0
   },
   "contact_email": "muhammadabid3543@gmail.com",
@@ -87,8 +87,8 @@
     },
     {
       "date_iso": "2026-12-28",
-      "tola_24k": 383300
+      "tola_24k": 378800
     }
   ],
-  "updated_time_label": "3:38 AM PKT"
+  "updated_time_label": "9:21 AM PKT"
 }
