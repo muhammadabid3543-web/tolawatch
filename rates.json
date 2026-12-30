@@ -1,11 +1,11 @@
 {
   "site_name": "Marketnest",
   "site_url": "https://marketnestpk.pages.dev",
-  "tola_24k": 378800,
-  "date_label": "29 Dec 2026",
-  "date_iso": "2026-12-29",
-  "prev_tola_24k": 379300,
-  "prev_label": "28 Dec",
+  "tola_24k": 375600,
+  "date_label": "30 Dec 2026",
+  "date_iso": "2026-12-30",
+  "prev_tola_24k": 378800,
+  "prev_label": "29 Dec",
   "premium_pct": 1.66,
   "source": "international gold price and USD/PKR rate, adjusted to the local market",
   "source_ur": "عالمی سونے کی قیمت اور ڈالر/روپے کے ریٹ سے مقامی مارکیٹ کے مطابق ایڈجسٹ شدہ تخمینہ",
@@ -27,21 +27,21 @@
       "https://www.exchangerate-api.com"
     ]
   ],
-  "spot_usd_oz": 3591.54,
-  "silver_usd_oz": 42.329,
+  "spot_usd_oz": 3563.81,
+  "silver_usd_oz": 41.49,
   "fx": {
-    "PKR": 276.676918,
-    "GBP": 0.782833,
-    "EUR": 0.936437,
-    "INR": 93.525357,
+    "PKR": 276.48071,
+    "GBP": 0.783694,
+    "EUR": 0.938888,
+    "INR": 93.630979,
     "AED": 3.6725,
     "SAR": 3.75,
-    "CAD": 1.435262,
-    "AUD": 1.536959,
-    "BDT": 125.409098,
-    "CNY": 6.691605,
+    "CAD": 1.43864,
+    "AUD": 1.537701,
+    "BDT": 125.265392,
+    "CNY": 6.682196,
     "QAR": 3.64,
-    "KWD": 0.312253,
+    "KWD": 0.312332,
     "USD": 1.0
   },
   "contact_email": "muhammadabid3543@gmail.com",
@@ -92,7 +92,11 @@
     {
       "date_iso": "2026-12-29",
       "tola_24k": 378800
+    },
+    {
+      "date_iso": "2026-12-30",
+      "tola_24k": 375600
     }
   ],
-  "updated_time_label": "4:19 PM PKT"
+  "updated_time_label": "10:25 AM PKT"
 }

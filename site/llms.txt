@@ -1,6 +1,6 @@
 # Marketnest
 
-> Marketnest publishes daily gold, silver and petrol prices and currency exchange rates for Pakistan, in English and Urdu, updated 2026-12-29.
+> Marketnest publishes daily gold, silver and petrol prices and currency exchange rates for Pakistan, in English and Urdu, updated 2026-12-30.
 
 ## Main pages
 - [Home](https://marketnestpk.pages.dev/): today's gold, silver, petrol and currency rates in Pakistan
